@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mein Adventskalender</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    text-align:left;
+    color:white;
+    padding:0px;
+    margin:0;
+    position:relative;
+    overflow-x:auto;
+}
+
+.kalender{
+    position:relative;
+    width:1100px;
+    height:1450px;
+    margin:auto;
+}
+
+.kalenderbild{
+    position:absolute;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0.55;
+    filter:grayscale(30%);
+    z-index:0;
+}
+
+.kalenderTitel{
+    position:absolute;
+    top:170px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:20;
+
+    color:white;
+    font-size:48px;
+    font-weight:bold;
+
+    text-shadow:
+        0 0 10px black,
+        0 0 20px black,
+        0 0 30px black;
+}
+
+.kalender-wrapper{
+    width:100%;
+    overflow:auto;
+    overflow-y:visible;
+}
+
+.tuerchen{
+    position:absolute;
+    background:#9d0015;
+    color:rgba(255, 219, 12, 0.61);
+    border:3px solid rgba(255, 219, 12, 0.61);
+    border-radius:12px;
+    font-size:42px;
+    font-weight:bold;
+   font-family:"Times New Roman", serif;
+    font-style:italic;
+    letter-spacing:1px;
+    cursor:pointer;
+    transition:all 0.3s ease;
+    box-shadow:0 6px 15px rgba(0,0,0,0.5);
+    touch-action:manipulation;
+    z-index:10;
+}
+
+.tuerchen:hover{
+    scale(1.1);
+    background:#9d0015;
+}
+
+.herzbutton{
+    position:absolute;
+    background:none;
+    border:none;
+    color:#650715;
+    font-size:55px;
+    cursor:pointer;
+    z-index:20;
+    transition:0.3s;
+}
+
+.herzbutton:hover{
+    transform:scale(1.2);
+}
+
+.herz{
+    position:fixed;
+    top:-50px;
+    color:#650715;
+    font-size:50px;
+    pointer-events:none;
+    animation:fallen linear forwards;
+    z-index:999;
+}
+
+.zwischenText{
+    position:absolute;
+    top:170px;
+    left:50%;
+    transform:translateX(-50%);
+
+    z-index:20;
+
+    font-size:42px;
+    font-style:italic;
+    font-weight:normal;
+    font-family:Georgia, serif;
+
+    letter-spacing:1px;
+    color:gold;
+    white-space:nowrap;
+
+    text-shadow:0 0 10px black;
+}
+
+@keyframes fallen{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+
+    10%{
+        opacity:0.8;
+    }
+
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+@media (max-width: 800px){
+
+    .kalender-wrapper{
+        justify-content:center;
+        overflow:auto;
+    }
+
+    .kalender{
+        transform:scale(0.65);
+        transform-origin:top center;
+        margin-top:0;
+    }
+
+    .kalenderbild{
+        width:130%;
+        left:50%;
+        transform:translateX(-50%);
+    }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="kalender-wrapper">
+<div class="kalender">
+<img src="Hintergrund.jpg" class="kalenderbild">
+
+<button class="herzbutton"
+style="top: 90px; left:580px;"
+onclick="oeffneHerz(2)">♥</button>
+
+<button class="herzbutton"
+style="top:400px; left:175px;"
+onclick="oeffneHerz(1)">♥</button>
+
+<button class="herzbutton"
+style="top:520px; left:830px;"
+onclick="oeffneHerz(3)">♥</button>
+
+<button class="herzbutton"
+style="top:730px; left:650px;"
+onclick="oeffneHerz(4)">♥</button>
+
+<div class="zwischenText"
+onclick="oeffneTitel()"
+style="cursor:pointer;">
+Für den wundertollsten Menschen
+</div>
+
+<button class="tuerchen" style="top:30px; left:40px; width:140px; height:140px; transform:rotate(-4deg);" onclick="oeffneTuerchen(17)">17</button>
+<button class="tuerchen" style="top:20px; left:240px; width:130px; height:130px; transform:rotate(5deg);" onclick="oeffneTuerchen(8)">8</button>
+<button class="tuerchen" style="top:40px; left:450px; width:115px; height:115px; transform:rotate(-3deg);" onclick="oeffneTuerchen(13)">13</button>
+<button class="tuerchen" style="top:30px; left:650px; width:140px; height:140px; transform:rotate(4deg);" onclick="oeffneTuerchen(21)">21</button>
+<button class="tuerchen" style="top:25px; left:860px; width:120px; height:120px; transform:rotate(-5deg);" onclick="oeffneTuerchen(11)">11</button>
+<button class="tuerchen" style="top:210px; left:90px; width:130px; height:130px; transform:rotate(6deg);" onclick="oeffneTuerchen(9)">9</button>
+<button class="tuerchen" style="top:230px; left:310px; width:115px; height:115px; transform:rotate(-4deg);" onclick="oeffneTuerchen(16)">16</button>
+<button class="tuerchen" style="top:240px; left:520px; width:130px; height:130px; transform:rotate(3deg);" onclick="oeffneTuerchen(2)">2</button>
+<button class="tuerchen" style="top:250px; left:720px; width:145px; height:145px; transform:rotate(-6deg);" onclick="oeffneTuerchen(6)">6</button>
+<button class="tuerchen" style="top:230px; left:930px; width:120px; height:120px; transform:rotate(5deg);" onclick="oeffneTuerchen(12)">12</button>
+<button class="tuerchen" style="top:390px; left:40px; width:120px; height:120px; transform:rotate(-5deg);" onclick="oeffneTuerchen(3)">3</button>
+<button class="tuerchen" style="top:410px; left:250px; width:130px; height:130px; transform:rotate(4deg);" onclick="oeffneTuerchen(10)">10</button>
+<button class="tuerchen" style="top:400px; left:470px; width:150px; height:150px; transform:rotate(-3deg);" onclick="oeffneTuerchen(24)">24</button>
+<button class="tuerchen" style="top:430px; left:690px; width:130px; height:130px; transform:rotate(6deg);" onclick="oeffneTuerchen(19)">19</button>
+<button class="tuerchen" style="top:390px; left:890px; width:120px; height:120px; transform:rotate(-4deg);" onclick="oeffneTuerchen(15)">15</button>
+<button class="tuerchen" style="top:630px; left:80px; width:140px; height:140px; transform:rotate(5deg);" onclick="oeffneTuerchen(7)">7</button>
+<button class="tuerchen" style="top:620px; left:330px; width:120px; height:120px; transform:rotate(-6deg);" onclick="oeffneTuerchen(1)">1</button>
+<button class="tuerchen" style="top:590px; left:530px; width:130px; height:130px; transform:rotate(4deg);" onclick="oeffneTuerchen(14)">14</button>
+<button class="tuerchen" style="top:630px; left:740px; width:140px; height:140px; transform:rotate(-5deg);" onclick="oeffneTuerchen(18)">18</button>
+<button class="tuerchen" style="top:600px; left:940px; width:120px; height:120px; transform:rotate(3deg);" onclick="oeffneTuerchen(22)">22</button>
+<button class="tuerchen" style="top:810px; left:180px; width:135px; height:135px; transform:rotate(-4deg);" onclick="oeffneTuerchen(4)">4</button>
+<button class="tuerchen" style="top:790px; left:420px; width:130px; height:130px; transform:rotate(5deg);" onclick="oeffneTuerchen(23)">23</button>
+<button class="tuerchen" style="top:820px; left:680px; width:120px; height:120px; transform:rotate(-3deg);" onclick="oeffneTuerchen(20)">20</button>
+<button class="tuerchen" style="top:810px; left:900px; width:140px; height:140px; transform:rotate(6deg);" onclick="oeffneTuerchen(5)">5</button>
+<button class="tuerchen" style="top:810px; left:20px; width:130px; height:130px; transform:rotate(-5deg);" onclick="oeffneTuerchen(25)">25</button>
+<button class="tuerchen" style="top:1010px; left:60px; width:130px; height:130px; transform:rotate(-4deg);" onclick="oeffneTuerchen(26)">26</button>
+<button class="tuerchen" style="top:1010px; left:240px; width:130px; height:130px; transform:rotate(5deg);" onclick="oeffneTuerchen(27)">27</button>
+<button class="tuerchen" style="top:1010px; left:420px; width:130px; height:130px; transform:rotate(-3deg);" onclick="oeffneTuerchen(28)">28</button>
+<button class="tuerchen" style="top:1010px; left:600px; width:130px; height:130px; transform:rotate(4deg);" onclick="oeffneTuerchen(29)">29</button>
+<button class="tuerchen" style="top:1010px; left:780px; width:130px; height:130px; transform:rotate(-5deg);" onclick="oeffneTuerchen(30)">30</button>
+<button class="tuerchen" style="top:1190px; left:480px; width:140px; height:140px; transform:rotate(3deg);" onclick="oeffneTuerchen(31)">31</button>
+
+</div>
+</div>
+
+<div id="popup" style="
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+z-index:2000;
+">
+
+<div style="
+background:
+linear-gradient(
+180deg,
+#f4eedc 0%,
+#ebe0be 100%
+);
+color:#48000a;
+
+font-family:'Times New Roman', serif;
+font-style:normal;
+letter-spacing:1px;
+line-height:1.6;
+
+width:90%;
+max-width:900px;
+
+max-height:85vh;
+overflow-y:auto;
+
+margin:5% auto;
+padding:30px;
+border-radius:15px;
+position:relative;
+border:3px solid #b89a5d;
+box-shadow:
+0 6px 25px rgba(0,0,0,0.35),
+inset 0 0 30px rgba(184,154,93,0.15);
+">
+
+<button onclick="schliessePopup()"
+style="
+position:absolute;
+right:15px;
+top:15px;
+font-size:24px;
+border:none;
+background:none;
+cursor:pointer;
+color:#9d0015;
+font-weight:bold;
+">
+✖
+</button>
+
+<div id="popupInhalt"></div>
+
+</div>
+
+</div>
+
+<script>
+
+const titeltexte = {
+    1:"Eine Reise",
+    2:"Ein einziger Moment",
+    3:"Du",
+    4:"Wahre Freunde",
+    5:"Partner in Crime",
+    6:"Vergangenheit <br> Verletzt",
+    7:"Seelen",
+    8:"Dein Einfluss",
+    9:"Konflikte",
+    10:"Wiedererkennen",
+    11:"Augenblicke, die bleiben",
+    12:"Vergangenheit <br> Liebeschaos",
+    13:"Zwischen den Zeilen",
+    14:"Unsere kleinen Pausen",
+    15:"Da sein",
+    16:"Die vollkommene Freundschaft",
+    17:"Momente mit dir",
+    18:"Vergangenheit <br> Deine Liebe",
+    19:"Stille",
+    20:"Tiefe Verbindung",
+    21:"Vergangenheit <br> leise und laut",
+    22:"Ein Wunsch",
+    23:"Vergangenheit <br> Unsere Liebe",
+    24:"Träume",
+    25:"Ich bin Vieles",
+    26:"?",
+    27:"?",
+    28:"?",
+    29:"?",
+    30:"?",
+    31:"?"
+};
+
+let geoeffneteTuerchen =
+JSON.parse(
+localStorage.getItem("geoeffneteTuerchen")
+) || [];
+
+function oeffneTuerchen(nummer){
+
+    /* Zum Testen */
+    // const tag = 24;
+    // const monat = 12;
+    const heute = new Date();
+    const tag = heute.getDate();
+    const monat = heute.getMonth() + 1;
+    
+/*
+    if(monat !== 12){
+        alert("Die Türchen können erst im Dezember geöffnet werden 🎄");
+        return;
+    }
+
+    if(tag < nummer){
+        alert(
+            "Dieses Türchen kann erst am "
+            + nummer +
+            ". Dezember geöffnet werden 🎁"
+        );
+        return;
+    }
+*/
+    const button =
+        document.querySelector(
+            'button[onclick="oeffneTuerchen('
+            + nummer +
+            ')"]'
+        );
+
+        if(button){
+
+   button.innerHTML =
+    nummer +
+    "<div style='font-size:11px; line-height:1.1; margin-top:5px;'>" +
+    titeltexte[nummer] +
+    "</div>";
+
+    button.style.background = "#6b0010";
+    button.style.color = "rgba(255, 217, 0, 0.911)";
+    button.style.borderColor = "rgba(255, 217, 0, 0.911)";
+
+    if(!geoeffneteTuerchen.includes(nummer)){
+
+        geoeffneteTuerchen.push(nummer);
+
+        localStorage.setItem(
+            "geoeffneteTuerchen",
+            JSON.stringify(
+                geoeffneteTuerchen
+            )
+        );
+    }
+}
+
+    let inhalt = "";
+
+    switch(nummer){
+
+        case 1:
+            inhalt = `
+                <h2>Eine Reise ins Ungewisse</h2>
+                <p>
+                Erst einen kleinen Schritt gemacht,<br>
+                weitergelaufen ohne konkretes Ziel.<br>
+                Unerwartet angekommen,<br>
+                an einem Ort,<br>
+                bei einem Menschen,<br>
+                der nicht vorgesehen war.<br>
+                <br>
+                Angekommen in hundert Momenten,<br>
+                die mich glücklicher machen.<br>
+                <br>
+                Jeder dieser Momente ist mit dir.<br>
+                <br>
+                Weißt du, wann unsere Wege zu einem gemeinsamen geworden sind?
+
+        </p>
+    `;
+            break;
+
+        case 2:
+            inhalt = `
+                <h2>Ein einziger Moment</h2>
+                <p>
+                Nur ein kleiner Moment und alles ändert sich:<br>
+                Mein Gang aufrechter.<br>
+                Mein Grinsen breiter.<br>
+                Mein Kopf leichter.<br>
+                Meine Gedanken leiser.<br>
+                Meine Selbstzweifel geringer.<br>
+                Mein Selbstbewusstsein stärker.<br>
+                Mein Herz größer.<br>
+                <br>
+                Nur ein Grund:<br>
+                Der Blick, den du mir zuwirfst.<br>
+                Der Blick, den es nur zwischen uns gibt,<br>
+                der mehr sagt, als tausend Worte es könnten.<br>
+                Nur wir wissen, was er zu bedeuten hat.<br>
+                <br>
+                Ich liebe dich!<br>
+                <br>
+                Bemerkst du so etwas an dir auch?
+                </p>
+            `;
+            break;
+
+        case 3:
+            inhalt = `
+                <h2>Dinge, die dich ausmachen</h2>
+                <p><br>
+                Du bist aufgeschlossen, und du hast diese Art, die Menschen in deiner Umgebung ein gutes Gefühl gibt. Dir ist nicht bewusst, wie viele Menschen in deinem Leben für dich da wären.<br>
+                <br>
+                Du liebst deine Kinder. Du würdest alles für sie tun und sie wissen gar nicht, wie oft du dich hintenanstellst, damit es ihnen gut geht. Aber das tust du gerne, denn sie sind das Wichtigste in deinem Leben.<br>
+                <br>
+                Du kannst dich für die kleinen Dinge begeistern: einen schönen Wintertag, den Moment mit Tjalda vor dem Klavier oder einfache kleinen Augenblicke, die das Leben schöner machen. Gleichzeitig kannst du unglaublich emotional werden, wenn dich etwas bewegt. Du hast diese emotionale Seite, die du nicht gerne zeigst.<br>
+                Manchmal sehe ich an deinem Blick, dass da so viel mehr ist, als du mir erzählen möchtest. Manchmal erzählst du einfach und ich darf dich wieder ein bisschen besser kennenlernen.<br>
+                <br>
+                Manchmal hast du so starke Selbstzweifel.<br>
+                Du fragst dich, ob du zu viel bist; zu viel Liebe spürst, zu viele „Ich liebe dichs“ sagst und mich zu oft Zauberfrau nennst.<br>
+                Und im nächsten Moment meinst du, dass du nicht genug bist. Du verstehst nicht, warum ich dich liebe, welche Gründe es dafür geben sollte. Als müsstest du etwas leisten, um meine Liebe zu verdienen.<br>
+                Du musst nichts leisten, nichts sagen, dich nicht verändern. Du darfst und sollst sein, wie du bist, mit all deiner Liebe, deinen Zweifeln, deinen Emotionen und allem, was dich ausmacht.<br>
+                <br>
+                Vertraue auf dich und deine herzliche Art. Vertraue darauf, dass du ein guter Mensch bist. Ein toller Mensch.<br>
+                Vielleicht einer der besten Menschen, die ich je kennengelernt habe.<br>
+                <br>
+                Meinst du, es gibt eine Seite, die ich noch gar nicht kenne?<br>
+                </p>
+            `;
+            break;
+
+        case 4:
+            inhalt = `
+                <h2>Wahre Freunde</h2>
+                <p>
+                „Einen wahren Freund erkennt man nicht an guten Tagen, sondern in den Tagen der Not.“
+                — Konfuzius<br>
+                <br>
+                Jemanden lieben heißt jemandem verzeihen zu können. Jemanden so sehr zu lieben, wie ich dich liebe, heißt, nicht nur verzeihen, sondern sich, trotz aller Kränkung und aller Wut, für den Moment hintenanzustellen. Es bedeutet auszuhalten und für die Freundschaft, wegen der man diese Emotionen hat, zu kämpfen, ab und an auch mal gegen sich selber.<br>
+                <br>
+                Was bedeutet es für dich, auch in schwierigen Zeiten füreinander da zu sein?
+                </p>
+            `;
+            break;
+
+        case 5:
+            inhalt = `
+                <h2>Partner in Crime</h2>
+                <p>
+                Manchmal frage ich micht, wieso die Zusammenarbeit mit dir so selbstversändlich wirkt.
+                Aber: Ich kann mir keinen besseren Partner in Crime vorstellen als dich.<br>
+                Wir verstehen uns ohne Worte, nur ein kurzer Blick und ich weiß, was du denkst.<br>
+                <br>
+                Mit dir zusammenzuarbeiten ist, als hätten wir nie etwas anderes gemacht. Auch wenn wir unterschiedlicher Meinung sind, schaffen wir es einen Kompromiss zu schließen und diesen zu verfolgen und unser Ziel zu erreichen.<br>
+                <br>
+                Unsere zwei Stimmen gegen die zwei von Markus und am Ende können wir alles schaffen.<br>
+                Die Momente, in denen wir zusammensitzen und leise flüstern, über Dinge diskutieren, über Andere lästern und lachen können, sie retten so manches Mal meinen Tag.<br>
+                <br>
+                Wir möchten, dass Handball in den Köpfen und Herzen der Kinder ankommt und verbleibt. Wir möchten, dass die Menschen sich bei uns wohlfühlen, den Verein als sicheren Hafen sehen.<br>
+                <br>
+                Ich kann mir niemanden vorstellen, mit dem ich lieber Dinge bewegen würde.<br>
+                <br>
+                Was meinst du? Was macht uns zu so guten Partnern in Crime?
+                </p>
+            `;
+            break;
+
+        case 6:
+            inhalt = `
+                <h2>(Un)schöner Blick in die Vergangenheit - Verletzt</h2>
+                <p>
+                Hiermit möchte ich dir nicht wehtun. Ich möchte, dass du das große Chaos verstehst, dass in meinem Kopf war und in manchen Momenten noch ist. Die Sachen kamen teilweise aus meinem Innersten und teilsweise nicht in meinen besten Momenten. <br>
+                <br>
+                10.12. <br>
+                Ich bin einfach so unglaublich enttäuscht. Ich fühle mich richtig verraten. <br>
+                ...<br>
+                Und das allerschlimmste… Ich möchte dich nicht verlieren. Ich hab dich so unglaublich gerne und genieße jedes Gespräch und jede Minute mit dir, dass ich es nicht missen möchte.<br>
+                ...<br>
+                Jede Aussage darüber, wie wichtig ich dir bin, wie viel Liebe du für mich empfindest, weiß ich nicht mehr einzuordnen.<br>
+                <br>
+
+                12.12.<br>
+                Ich bin nicht mehr so wütend gewesen heute, nicht mehr so enttäuscht.<br>
+                ...<br>
+                Ich verzeihe dir nicht, aber ich kann warten. Ich kann es auf Eis legen und wir schauen, was sich entwickelt. Ich rede mit dir, wenn du reden möchtest. Ich nehme dich in den Arm, wenn du Nähe brauchst. Ich werde dir zuhören, dir Rat geben und dir aber auch mit wahren Worten antworten. Ich bin da für dich.<br>
+                ...<br>
+                Ich möchte wieder den Mann, der lacht oder lächelt und dadurch mein Herz öffnet… der mich liest… der mich Dinge fragt und Antworten bekommt, die ich nie jemanden zu erzählen gedacht hätte… der Stille und Ruhe in mich bringen kann… der Späße macht und mich zum Lachen bringt… der mein liebster Gesprächspartner ist.<br>
+                ...<br>
+                Auch nach allem vertraue ich dir und möchte einfach nur der Anker sein, den du gerade brauchst.<br>
+                <br>
+
+                14.12.<br>
+                Die Angst dich zu verlieren ist so viel größer als das Gefühl, dass wegen deiner Lüge in mir ist.<br>
+                <br>
+                19.12.<br>
+                Ich möchte dich so unglaublich gerne ständig in meiner Nähe haben, mit dir reden, deine Arme um mich spüren, deine Küsse auf meiner Haut fühlen und jede deiner Sorgen und Gedanken kennen.<br>
+                </p>
+            `;
+            break;
+
+        case 7:
+            inhalt = `
+                <h2>Seelen</h2>
+                <p>
+                „Was ist ein Freund? Eine einzelne Seele, die in zwei Körpern wohnt.“
+                — Aristoteles<br>
+                <br>
+                Sobald ich dir in die Augen schaue, weiß ich, dass du mir in die Seele schaust und verstehst und wir beide verbunden sind. Du siehst die Wolke, die über meinem Kopf schwebt, egal, ob sie düster oder locker ist. Und aus unserer Umarmung kann ich lesen, was du gerade denkst und fühlst.<br>
+                <br>
+                In welchen Momenten hast du das Gefühl, dass wir uns verstehen, ohne viele Worte zu brauchen?
+                </p>
+            `;
+            break;
+
+        case 8:
+            inhalt = `
+                <h2>Dein Einfluss</h2>
+                <p>
+                Wenn ich etwas schaffe, was ich mir eigentlich nicht zutraue, dann denke ich an dich, an deine aufmunternden Worte, die mich anfeuern und mir das Selbstbewusstsein geben, welches ich selber manchmal nicht aufbringen kann. An deine Worte, was für ein toller Mensch ich bin und wie froh man sein kann mich zu haben.<br>
+                <br>
+                Dir ist nicht bewusst, wie viel du für mich getan hast. Was du bewirkt hast und wie viel ich über mich gelernt habe, wie sehr du mein Selbstbewusstsein geboostet und meine Selbstzweifel verringert hast. Du kannst dir nicht vorstellen, wie groß dein Einfluss ist und wie sehr du daran beteiligt bist, dass ich gerade bin, wer ich bin.<br>
+                <br>
+                Danke!<br>
+                <br>
+                Welche Veränderung im letzten Jahr ist dir am meisten aufgefallen?
+                </p>
+            `;
+            break;
+
+        case 9:
+            inhalt = `
+                <h2>Konflikte</h2>
+                <p>
+                Zwei Menschen sind nicht immer derselben Meinung. Selbst du und ich, die sich in so vielen Dingen einig sind, haben unsere Meinungsverschiedenheiten. Wir reden, wir diskutieren, wir streiten, wir einigen uns, dass wir uns nicht einig sind und wir nehmen uns in den Arm.<br>
+                <br>
+                Aber warte.... Wir streiten? Nein… wir sind nicht einer Meinung, wir diskutieren, wir reden, wir verhandeln, wir hinterfragen, wir erklären, wir wollen verstehen, aber streiten?<br>
+                Nein... Niemals. Am Ende respektieren wir.<br>
+                <br>
+                Das ist ein wunderbarer Teil unserer Freundschaft. Selbst bei den Themen, bei denen wir uns nicht einig sind, schaffen wir es, uns zu arrangieren und versuchen unser Gegenüber zu verstehen. Mit dir sind Konflikte leichter, sie drücken weniger und sind aus der Welt geschafft, sobald wir darüber geredet und uns in den Arm genommen haben.<br>
+                <br>
+                Schätzt du das genauso, wie ich?
+                </p>
+            `;
+            break;
+
+
+        case 10:
+            inhalt = `
+                <h2>Wiedererkennen</h2>
+                <p>
+                „Lieben heißt, sich selbst in einem anderen zu finden und sich darin zu verlieren.“
+                — Oscar Wilde<br>
+                <br>
+                Wir beide passen besser, als ich mir je hätte vorstellen können. Und es sind die kleinen Momente, die uns lebendig machen. <br>
+                Ich kann in deiner Gegenwart sein, wie ich will. Ich lerne wieder, mich über die kleinsten Dinge zu freuen und erzähle begeistert davon, denn du genießt es und freust dich mit mir.<br>
+                Zudem schaffe ich es bei dir wieder die kurzen, ruhigen Momente zu genießen.<br>
+                <br>
+                Welche Seite an dir hast du durch unsere Verbindung wieder neu entdeckt?
+                </p>
+            `;
+            break;
+
+        case 11:
+            inhalt = `
+                <h2>Augenblicke, die bleiben</h2>
+                <p>
+                Wir telefonieren, reden über unsere Leben, die kleinen Dinge, die nichtig erscheinen, aber für uns Wichtigkeit haben.<br>
+                <br>
+                Wir sind am selben Ort, aber mit Abstand. Immer wieder schauen wir zueinander… verstohlen… irgendwann treffen sich unsere Blicke und wir müssen Lächeln.<br>
+                <br>
+                Wir liegen beieinander. Nackt beobachten wir den anderen, küssen uns, lieben uns, berühren uns, reden und bekommen nicht genug voneinander.<br>
+                <br>
+                Wir sitzen nebeneinander, unsere Knie berühren sich, deine Hände streifen meine, meine Finger gleiten heimlich über deinen Oberschenkel. Jede Berührung wie ein Feuerwerk.<br>
+                <br>
+                Wir sitzen zusammen und reden und die Themen werden tiefgründiger… du öffnest dich… immer ein kleines Stückchen mehr.<br>
+                <br>
+                Hast du noch ein paar Augenblicke, an die du gerne denkst?
+                </p>
+            `;
+            break;
+
+        case 12:
+            inhalt = `
+                <h2>(Un)schöner Blick in die Vergangenheit – mein Liebeschaos</h2>
+                <p>
+                31.12.<br>
+                Ich vermisse dich. Ich vermisse unsere Gespräche und unseren Austausch. Ich vermisse dich im Arm zu halten. Ich vermisse deine Küsse und deine Berührungen.<br>
+                <br>
+                04.01.<br>
+                Bitte bleibe mein Freund. Bitte nutze mich, als das was ich bin… eine Freundin… ein Mensch, der möchte, dass es dir gut geht… ein offenes Ohr, wenn du es brauchst… eine Umarmung, wenn du Nähe oder Liebe benötigst.<br>
+                <br>
+                09.01.<br>
+                Ich habe heute Nacht sehr lange überlegt, ob ich das wirklich möchte und habe mehrfach fast abgesagt. Warum habe ich es nicht getan? Es wäre nicht meine Art gewesen, als Freundin will ich für dich da sein.<br>
+                <br>
+                12.01.<br>
+                In meinem Kopf herrscht pures Chaos und ich weiß nicht mehr, was ich für dich empfinden soll. Ich habe so oft überlegt, was dieses Gefühl in mir bedeutet, wie groß es ist und ob es wirklich Liebe ist.<br>
+                <br>
+                26.02.<br>
+                Ich liebe dich. Ich habe dich geliebt und ich tue es noch jetzt, aber es hat sich geändert. Ich fühle immer noch das Vertrauen, die Zuneigung, die Liebe und die Nähe zu dir und ich habe auch unglaublich viel Lust in mir auf dich. Aber ich habe mich heute irgendwie von dir gelöst.<br>
+                Ich habe dich losgelassen und das hat mich so sehr verwirrt und überfordert und traurig gemacht. Aber du hast es aufgefangen, du hast mich gehalten und mir deutlich gemacht, dass wir trotzdem wir sind und ich dich nicht verliere, nur weil meine Gefühle sich verschoben haben.
+                </p>
+            `;
+            break;
+
+        case 13:
+            inhalt = `
+                <h2>Zwischen den Zeilen</h2>
+                <p>
+                Weißt du, was passiert, sobald du einen Raum betrittst?<br>
+                Es ist wie ein Sonnenstrahl, der für einen Moment dein Gesicht erwärmt. Jeder, dem du nur ein Lächeln schenkst, fühlt sich ein Stückchen besser. Jedem, dem du eine Umarmung gibst, wird ein wenig wärmer ums Herz. Und für mich bist du eine unendliche Quelle an Licht und Liebe.<br>
+                <br>
+                Weißt du, was passiert, wenn du mich das erste Mal anschaust?<br>
+                Es ist wie ein Pfeil, der mich mitten ins Herz trifft. Du kommst zu mir, du siehst mich an und ich sehe deine Seele. In deinem Lächeln erkenne ich jede Sekunde deines bisherigen Tages. Ich sehe den Schmerz und die Freude, die du mit dir herumträgst. Ich sehe die Liebe, die du versteckst und so gerne rauslassen würdest. Ich sehe dich.<br>
+                <br>
+                Weißt du, was passiert, wenn wir miteinander sprechen?<br>
+                Es ist wie auf einer Wolke sitzen und fliegen. Mit dir sind die Momente leichter. Mit dir sind selbst zwei Meinungen nur ein kleines Hindernis und kein Problem. Jeder Konflikt wird zu einem Dialog, der uns näherbringt. Ich genieße jede Sekunde mit dir, weil du mich verstehst und erkennst. <br>
+                <br>
+                Weißt du, was passiert, wenn ich dich anschaue?<br>
+                Du bist wie ein gutes Buch, bevor ich das letzte Kapitel lese, fange ich wieder von vorne an und lese jede Seite ein weiteres Mal. Ich versuche mir jedes Detail zu merken und zwischen den Zeilen zu lesen. Ich lerne dich besser kennen, finde Detail um Detail und jedes davon animiert mich dazu, das Buch noch einmal von vorne zu beginnen.<br>
+                <br>
+                Was meinst du, welche Seite ich noch nicht gelesen habe?
+                </p>
+            `;
+            break;
+
+        case 14:
+            inhalt = `
+                <h2>Unsere kleinen Pausen</h2>
+                <p>
+                In deiner Nähe scheint das Leben leichter, die Gedanken werden leiser, die Gefühle werden lauter. Sobald unsere Augen sich treffen, wird mein Herz größer. An deiner Seite fühle ich mich am richtigen Ort angekommen. Ich kann bei dir einfach ich sein.<br>
+                Ich liebe nicht nur die großen Momente, sondern vor allem die kleinen, die wir uns heimlich nehmen. Neben dir in der Halle stehen und unsere Ellenbogen berühren sich; vor dir sitzen und mich an deine Knie anlehnen; die verstohlenen Berührungen; die heimlichen und schnellen Küsse in der Kabine; die kurzen Telefonate, nur damit der andere weiß, wie es einem geht und wie der Tag war; mit dir eine rauchen und nur kurz so tun, als gäbe es nur uns zwei.<br>
+                <br>
+                Kleine Pausen, die mich glücklich machen.<br>
+                <br>
+                Und wenn wir uns voneinander trennen, denke ich sofort an den nächsten Moment, an dem wir uns sehen werden und dein Geruch klebt an mir und trägt mich durch die nächsten Stunden.<br>
+                <br>
+                Genießt du diese Pausen genauso?
+                </p>
+            `;
+            break;
+
+        case 15:
+            inhalt = `
+                <h2>Da sein</h2>
+                <p>
+                „Ein echter Freund ist einer, der zu dir steht, wenn er eigentlich woanders sein sollte.“
+                — Marie von Ebner-Eschenbach<br>
+                <br>
+                Trotz all deiner Trauer und Verzweiflung hast du mich nie alleine gelassen. Ich war dir weiter wichtig und meine Sorgen lagen dir am Herzen, obwohl du genug mit dir zu tun hattest. Dafür bin ich unendlich dankbar.<br>
+                <br>
+                Und bei mir war es ähnlich, trotz all meiner Wut und Enttäuschung habe ich dich nie alleine gelassen. Du und unsere Freundschaft waren mir wichtiger, als alles andere und diese Entscheidung war eine der besten mei-nes Lebens.<br>
+                <br>
+                Das, was wir daraus gemacht haben, ist einfach wunderschön.<br>
+                <br>
+                Die Frage heute erübrigt sich…<br>
+                Ich liebe dich!
+                </p>
+            `;
+            break;
+
+        case 16:
+            inhalt = `
+                <h2>Eine vollkommene Freundschaft</h2>
+                <p>
+                Aristoteles beschreibt die höchste Form der Freundschaft als eine Verbindung, in der man dem anderen Glück um seiner selbst Willen wünscht.<br>
+                Laut Kant ist die vollkommene Freundschaft eine Verbindung zweier Menschen durch gegenseitige Liebe und Achtung.<br>
+                <br>
+                Diese Aspekte von Freundschaft sind die, welche unsere so Besonders macht.<br>
+                Im Vordergrund steht nicht, dass ich in dir Glück gefunden habe, sondern, dass ich dich glücklich machen kann. Du schreibst es oft und ich würde es genauso tun: Ich würde immer einen Schritt zurücktreten und niemals deinem Glück im Weg stehen. Mein einziges Ziel ist es, dass es dir gut geht.<br>
+                Dass du es genauso siehst, ist ein wunderbares Gefühl.<br>
+                <br>
+                Einen Freund wie dich zu haben ist das Beste, was mir in den letzten Jahren passiert ist.<br>
+                <br>
+                Du bist ein unglaublicher Mensch und ich hoffe ich kann für dich nur eine halb so gute Freundin sein, wie du es für mich bist?!
+                </p>
+            `;
+            break;
+
+        case 17:
+            inhalt = `
+                <h2>Momente mit dir</h2>
+                <p>
+                Winzige Dinge, die ich niemals vergessen werde<br>
+                •	Zauberfrau<br>
+                •	wundertoller Mann<br>
+                •	unsere magischen Momente<br>
+                •	dein kleines Mantra<br>
+                •	deine Hände, die mein Gesicht umschließen wenn du mich küsst<br>
+                •	mein Kopf an deiner Brust, und dein Herz, dessen Schlagen ich hören kann<br>
+                •	der eine Blick, der nichts sagt, außer: Ich will dich!<br>
+                •   der eine Blick, der nichts sagt, außer: Ich liebe dich!<br>
+                •	die leisen lieben Worte, die wir uns zuflüstern<br>
+                •	deine Finger, die über meinen Körper streichen<br>
+                •	dass wir bei der Verabschiedung alle Grenzen vergessen und übereinander herfallen<br>
+                •	die kleinen, heimlichen Berührungen, die wir uns voneinander ergaunern<br>
+                •	dass wir nie ohne Verabschiedung gehen<br>
+                •	und uns immer mindestens zweimal zur Verabschiedung umarmen<br>
+                <br>
+                Wenn du all diese Momente zusammenzählst: Wie groß ist das Glück, dass wir nur in diesen Momenten sammeln?
+                </p>
+            `;
+            break;
+
+        case 18:
+            inhalt = `
+                <h2>(Un)schöner Blick in die Vergangenheit - Deine Liebe</h2>
+                <p>
+                28.03.<br>
+                Wir haben es endlich Beide zugegeben: Ich liebe dich und du mich und wir werden es niemals erfüllen, aber wir gehören irgendwie zusammen.<br>
+                ...<br>
+                Meine Gefühle für dich sind unendlich. Eine unglaublich tiefe Verbundenheit, die ich für dich empfinde; ein unfassbar alles umfassendes Vertrauen; es ist das Gefühl von Zuhause, das ich habe, wenn ich in deiner Nähe bin; das Wissen, dass ich in deiner Nähe immer ein Lachen auf den Lippen habe, immer ein klein bisschen glücklicher und zufriedener bin als vorher; das Wissen, dass du da bist und mich nimmst, wie ich bin und mich liebst, wie ich bin.<br>
+                <br>
+                15.04.<br>
+                Es ist Verbundenheit. Liebe, Freundschaft, Familie und Anziehung zugleich, in einem Ausmaß, dass ich nicht erklären kann.<br>
+                <br>
+                05.05.<br>
+                Du bist immer da für mich und ich sage dir, das ist ein unglaublich wunderbares Gefühl. Ich weiß, dass du irgendwo stehst und darauf achtest, ob es mir gut geht. <br>
+                ...<br>
+                Ich sollte eigentlich immer noch wütend auf dich sein, aber ich kann es nicht wirklich. Manchmal kommt es, ein kleines bisschen, aber eigentlich habe ich dir voll und ganz verziehen.
+                </p>
+            `;
+            break;
+
+        case 19:
+            inhalt = `
+                <h2>Stille</h2>
+                <p>
+                Manchmal sitze ich und kann nicht mehr<br>
+                mein Kopf ist voll<br>
+                ich wünsch ihn leer<br>
+                <br>
+                Gedanken fliegen, es gibt keine Pausen<br>
+                suchen einen Weg <br>
+                wollen nach draußen <br>
+                <br>
+                Sie drücken, beginnen zu quälen <br>
+                müssen raus <br>
+                will sie wem erzählen <br>
+                <br>
+                Schließe die Augen, nehme mir eine Minute Zeit <br>
+                suche die Stille <br>
+                und dann... wieder bereit <br>
+                <br>
+                Mache weiter, schaue auf die Uhr<br>
+                Denke nach<br>
+                Auf was warte ich nur?<br>
+                <br>
+                Dann eine Stimme, Arme schließen sich um mich,<br>
+                ich schaue zu dir hoch <br>
+                sehe das Grinsen in deinem Gesicht. <br>
+                <br>
+                Umarmung... Hallo... du bist jetzt hier<br>
+                mein Lächeln<br>
+                es gehört nur dir. <br>
+                <br>
+                Mein Kopf wird leerer und leicht<br>
+                du bist da, <br>
+                die Anspannung weicht. <br>
+                <br>
+                Du drückst mich an dich, küsst meine Stirn <br>
+                Hexe und Liebe,<br>
+                das musste ich hören. <br>
+                <br>
+                Meine Mauern bröckeln, dürfen jetzt brechen, <br>
+                die Gedanken drücken<br>
+                ich beginne zu sprechen.<br>
+                <br>
+                Scheu und Scham sind mir fremd<br>
+                Die Worte kommen<br>
+                Ungefiltert und ungehemmt <br>
+                <br>
+                Die Gedanken sprudeln aus meinem Mund <br>
+                es erleichtert<br>
+                gebe alles kund<br>
+                <br>
+                Du beobachtest mich ganz leise<br>
+                Bist einfach da<br>
+                auf deine Weise<br>
+                <br>
+                Mein Kopf ist jetzt leise, meine Sorgen kleiner<br>
+                ein ruhiger Moment,<br>
+                es ist deiner<br>
+                <br>
+                Wir schauen uns an, es wird gelacht<br>
+                mein Kopf ist still<br>
+                du hast diese Macht<br>
+                <br>
+                Ein bester Freund wie du es bist,<br>
+                ich wusste es nicht,<br>
+                aber ich hab ihn vermisst.<br>
+                <br>
+                Welchen Moment erlebst du am liebsten mit mir?
+                </p>
+            `;
+            break;
+
+        case 20:
+            inhalt = `
+                <h2>Tiefe Verbindung</h2>
+                <p>
+                „Freundschaften sind wie Bäume: Es kommt nicht darauf an, wie hoch sie sind, sondern wie tief ihre Wurzeln reichen.“
+                — Hermann Hesse<br>
+                <br>
+                Unsere Freundschaft ist langsamer gewachsen als unsere Beziehung, das klingt absurd, aber anders kann man es nicht beschreiben. Sie hat in diesen zwei Jahren eine unglaubliche Masse an Wurzeln geschlagen.<br>
+                <br>
+                Das, was nach außen nicht sichtbar ist, macht unsere Freundschaft so besonders. Das unglaubliche Vertrauen, das wir füreinander aufbringen; dass wir uns mit nur einem Blick und ohne Worte verstehen; die freundschaftliche Liebe, die wir füreinander empfinden und der unbändige Wille diese Freundschaft aufrecht zu halten.<br>
+                <br>
+                Woran merkst du, wie tief unsere Verbindung inzwischen gewachsen ist?
+                </p>
+            `;
+            break;
+
+        case 21:
+            inhalt = `
+                <h2>(Un)schöner Blick in die Vergangenheit - Leise, ganz laute Liebe</h2>
+                <p>
+               13.06.<br>
+                Es ist pure Liebe, die ganz heimlich, aber dauerhaft auf meinem Herzen sitzt und bei jedem Gedanken an dich meinen Kopf etwas leichter macht.<br>
+                Jeder schöne Moment beinhaltet einen Gedanken an dich, selbst wenn es nur ein ganz kleiner ist, du bist immer da und nimmst teil.<br>
+                Die Liebe für dich ist einfach Teil meines Körpers. <br>
+                <br>
+                30.08.<br>
+                Meine Gefühle zu dir sind unglaublich groß, aber auch unglaublich leise. Sie sind da, aber halten sich immer im Hintergrund, weil sie wissen, dass sie nicht laut sein müssen, um zu existieren.<br>
+                <br>
+                04.10.<br>
+                Aber manchmal kommt diese Angst. Und dann sind wir in der Halle und du redest mit Jemandem und ich habe Angst und dann schaust du mich an, umarmst mich zur Begrüßung oder zur Verabschiedung oder alberst mit mir und ich merke: es ist vollkommen egal, denn was du für mich empfindest, ist mehr, als du für Jemand anderen empfinden kannst und willst. Dieses Etwas, was zwischen uns besteht, ist mehr als Liebe. Es ist Vertrauen, Freundschaft, Halt, Hoffnung, Träume, Sehnsucht, Lust und diese Form von Liebe, die ich nicht beschreiben kann.
+                </p>
+            `;
+            break;
+
+        case 22:
+            inhalt = `
+                <h2>Ein Wunsch</h2>
+                <p>
+                „Wahre Liebe gleicht dem Ring, und der Ring hat kein Ende.“
+                — Friedrich Schiller<br>
+                <br>
+                Ich wünsche mir, dass unsere Beziehung nie endet, unsere Freundschaft für immer bleibt. Sie ist im Moment eins der wichtigsten Dinge in meinem Leben.<br>
+                Sie hat zwar einen Anfang, aber hoffentlich nie ein Ende.<br>
+                <br>
+                Ich liebe dich bis zum Schluss.<br>
+                <br>
+                Was ist dir der wichtigste Teil unserer Freundschaft?
+                </p>
+            `;
+            break;
+
+        case 23:
+            inhalt = `
+                <h2>(Un)schöner Blick in die Vergangenheit – Unsere Liebe</h2>
+                <p>
+                04.10.<br>
+                Ich liebe dich einfach so unglaublich, dass es manchmal schmerzt, dass ich es niemandem sagen kann.<br>
+                <br>
+                30.10.<br>
+                <br>
+                Wir sind ein sehr gutes Team und ich möchte, dass das für immer so bleibt.<br>
+                <br>
+                31.10.<br>
+                Mit dir nackt zusammen liegen und reden war wie ein Traum, der in Erfüllung gegangen ist. Den intimsten Moment mit dir zu erleben und über unintime Dinge zu reden war wunderbar. <br>
+                ...<br>
+                Denn ich weiß, dass wir uns guttun und in unseren Herzen Plätze eingenommen haben, die wir nicht mehr hergeben. Wir haben kein Plätzchen gemietet, sondern mit viel Einsatz gekauft und ich bin nicht bereit dazu, dass aufzugeben, denn dafür habe ich zu viel investiert.<br>
+                <br>
+                01.11.<br>
+                Aber ich liebe dich für so viele kleine Dinge und du öffnest dich immer mehr und mehr, weshalb diese Liebe und Zuneigung immer mehr und mehr wird.<br>
+                ...<br>
+                Ich kann es nicht mal erklären, was genau ich bei dir empfinde. Es ist ein allgemeines Wohlgefühl.<br>
+                <br>
+                22.11<br>
+                Wenn wir uns anschauen, dann grinsen wir von Ohr zu Ohr, weil es dem anderen sagt, dass wir uns lieben.<br>
+                <br>
+                13.12.<br>
+                Ich würde für dich vermutlich mein Leben aufgeben, wie es ist.
+                </p>
+            `;
+            break;
+
+        case 24:
+            inhalt = `
+                <h2>Träume</h2>
+                <p>
+                Ein Leben mit dir.<br>
+                Es ist Sonntagmorgen. Ich werde wach und drehe mich auf die andere Seite. Da liegst du, hast die Augen noch zu und atmest langsam und leise ein und aus. Ich schaue dich an und frage mich wieder einmal, womit ich dich verdient habe.<br>
+                Vorsichtig stehe ich auf, gehe ins Bad, mache mich fertig.<br>
+                <br>
+                Als ich mit frischen Brötchen vom Bäcker zurückkomme und die Tür aufschließe, strömt mir ein Geruch von Rührei entgegen.<br>
+                Du stehst am Herd, drehst dich um und lächelst mich an.<br>
+                „Guten Morgen Zauberfrau!“<br>
+                Ich lege die Tüte auf den Tisch, du machst den Herd aus und kommst zu mir.<br>
+                „Hallo Liebe meines Lebens.“<br>
+                Deine Arme schließen sich um mich, „Hast du gut geschlafen?“ Du küsst mich und drückst mich fest an dich.<br> 
+                <br>
+                Diese banale Vorstellung macht mich glücklicher, als fast alles, was ich mir vorstellen kann.<br>
+                Ich liebe dich mein Schatz!<br>
+                Und ich freue mich auf ein neues schönes Jahr mit dir und unserer Freundschaft und Liebe.
+                </p>
+            `;
+            break;
+
+case 25:
+            inhalt = `
+                <h2>Ich bin Vieles</h2>
+                <p>
+                Auf dem Spielfeld steht eine selbstbewusste Frau. Sie trägt ihr Trikot mit Stolz und organisiert die Abwehr, kämpft mit ihrem Team um den Sieg.<br>
+                Nach dem Spiel ist sie selbstsicher. Sie hat gezeigt, was in ihr steckt und freut sich, dass alle sehen konnten, was sie kann.<br>
+                <br>
+                Ein Treffen mit dem Chef. Sie wird nach ihrer Meinung gefragt. Ihre Antwort kommt klar heraus. Sie spricht alle Fehler und Probleme an, stößt ihn vor den Kopf, aber ohne zu zögern.<br>
+                Ein Vereinstreffen. Sie hat eine Meinung, eine andere als die der Menschen um sie herum. Sie versucht etwas zu sagen... mehrfach... aber sie traut sich nicht.<br>
+                <br>
+                In der Halle auf dem Boden sitzt eine Frau. Um sie herum sitzt eine Schar von Kindern, die ihr zuhören. Sie stellt eine Frage, die Kinder antworten und lachen. Sie ist zufrieden und glücklich. <br>
+                <br>
+                Eine Gruppe von Menschen sitzt zusammen. Es ist gute Stimmung.<br>
+                Eine Person sitzt am Rand. Sie ist dort, hört zu und ist trotzdem nicht wirklich anwesend. In ihrem Kopf schwirren Gedanken umher, die sie immer kleiner und unbedeutender machen. Sie lehnt sich an das Knie neben sich, eine Hand legt sich auf ihren Kopf und streicht über ihre Haare. Ruhe kehrt ein und sie merkt, dass sie nicht alleine ist.<br>
+                <br>             
+                Sie ist auf der Arbeit, einem kleinen Patienten geht es schlecht, die Eltern beunruhigt und machen sich Sorgen. Die Ärzte sind im Stress. Sie steht für ihren kleinen Schützling ein, stellt sich hin, drängt auf eine Untersuchung, drängt auf ein Handeln. Sie ist glücklich, denn ihrem Patienten wird geholfen.<br>
+                Doch für sie ist es das schönste Gefühl, zu wissen, dass die Eltern mit weniger Sorgen nach Hause gehen werden.<br>
+                <br>
+                Eine Weihnachtsfeier, drinnen läuft Musik, die Menschen lachen und reden durcheinander.<br>
+                Sie sitzt draußen, mit ihrem besten Freund. Drinnen war es zu chaotisch, ihr Kopf zu laut, zu viele Gedanken, die sich nicht ordnen können.<br>
+                Jetzt sitzen sie dort und unterhalten sich. Ihr Kopf wird ruhiger und das wirre Chaos sortiert sich. Sie braucht ihre Momente und ihre Menschen.<br>
+                <br>
+                Sie weiß nicht, was los ist. Alle Emotionen negativ. Alles schlimm, alles schlecht, alles traurig und alles falsch. Ihre Augen voller Tränen, die raus wollen, aber die sie nicht rauslässt. Und dann trifft sie einen ihrer Menschen, ihren einen Menschen und sie kann es passieren lassen. Sie spricht über alles; über ihre Probleme, ihre tiefsten Gedanken; und es fühlt sich nicht einen Moment falsch an. <br>
+                <br>
+                Manchmal verstehe ich mich selber nicht. Manchmal verunsichert mich meine eigene Unsicherheit.<br>
+                Aber ich bin das Alles!<br> 
+                Und du bist einer dieser Momente der Ruhe. Du bist einer der wenigen Menschen, der alle Seiten von mir kennt.<br>
+                </p>
+            `;
+            break;
+
+case 26:
+    inhalt = `
+        <h2>Noch kein Ende</h2>
+        <p>Hier kommt dein Text für Türchen 26 hinein.</p>
+    `;
+    break;
+
+case 27:
+    inhalt = `
+        <h2>Fortsetzung folgt</h2>
+        <p>Hier kommt dein Text für Türchen 27 hinein.</p>
+    `;
+    break;
+
+case 28:
+    inhalt = `
+        <h2>Ein neuer Gedanke</h2>
+        <p>Hier kommt dein Text für Türchen 28 hinein.</p>
+    `;
+    break;
+
+case 29:
+    inhalt = `
+        <h2>Unsere Momente</h2>
+        <p>Hier kommt dein Text für Türchen 29 hinein.</p>
+    `;
+    break;
+
+case 30:
+    inhalt = `
+        <h2>Was bleibt</h2>
+        <p>Hier kommt dein Text für Türchen 30 hinein.</p>
+    `;
+    break;
+
+case 31:
+    inhalt = `
+        <h2>Ein neues Kapitel</h2>
+        <p>Hier kommt dein Text für Türchen 31 hinein.</p>
+    `;
+    break;
+
+
+
+        default:
+            inhalt = `
+                <h2>${titeltexte[nummer]}</h2>
+                <p>Inhalt folgt 😊</p>
+            `;
+    }
+
+    document.getElementById("popupInhalt").innerHTML =
+        inhalt;
+
+    document.getElementById("popup").style.display =
+        "block";
+}
+
+function oeffneHerz(nummer){
+event.target.style.color = "gold";
+    let inhalt = "";
+
+    switch(nummer){
+
+    case 1:
+        inhalt = `
+            <div style="text-align:center;">
+            <h2>❤️ Für dich ❤️</h2>
+
+            <p style="text-align:center;">
+                <a
+                href="https://www.youtube.com/watch?v=P2h1WDGRVhs"
+                target="_blank"
+                style="
+                    display:inline-block;
+                    padding:12px 25px;
+                    background:#9d0015;
+                    color:white;
+                    text-decoration:none;
+                    border-radius:10px;
+                    font-weight:bold;
+                ">
+                    ❤️ Video ansehen
+                </a>
+                </div>
+            </p>
+        `;
+        break;
+
+    case 2:
+        inhalt = `
+            <div style="text-align:center;">
+            <h2>❤️ Unser Lied ❤️</h2>
+
+            <p style="text-align:center;">
+                <a
+                href="https://www.youtube.com/watch?v=i9LOFXwPwC4"
+                target="_blank"
+                style="
+                    display:inline-block;
+                    padding:12px 25px;
+                    background:#9d0015;
+                    color:white;
+                    text-decoration:none;
+                    border-radius:10px;
+                    font-weight:bold;
+                ">
+                    ❤️ Video ansehen
+                </a>
+                </div>
+            </p>
+        `;
+        break;
+
+    case 3:
+        inhalt = `
+            <div style="text-align:center;">
+            <h2>😘Zum Lachen😘</h2>
+
+            <p style="text-align:center;">
+                <a
+                href="https://www.youtube.com/watch?v=KwS4unkwT1w"
+                target="_blank"
+                style="
+                    display:inline-block;
+                    padding:12px 25px;
+                    background:#9d0015;
+                    color:white;
+                    text-decoration:none;
+                    border-radius:10px;
+                    font-weight:bold;
+                ">
+                    ❤️ Video ansehen
+                </a>
+                </div>
+            </p>
+        `;
+        break;
+
+    case 4:
+        inhalt = `
+            <div style="text-align:center;">
+                <h2>💗Es klopft💗</h2>
+
+                <a
+                href="https://www.youtube.com/watch?v=66WK-YIG3uk"
+                target="_blank"
+                style="
+                    display:inline-block;
+                    padding:12px 25px;
+                    background:#9d0015;
+                    color:white;
+                    text-decoration:none;
+                    border-radius:10px;
+                    font-weight:bold;
+                ">
+                    ❤️ Video ansehen
+                </a>
+                </div>
+            </p>
+        `;
+        break;
+}
+
+    document.getElementById("popupInhalt").innerHTML = inhalt;
+    document.getElementById("popup").style.display = "block";
+}
+
+function oeffneTitel(){
+    document.getElementById("popupInhalt").innerHTML = `
+        <h2>Für den wundertollsten Menschen</h2>
+        <p>
+            Die KI über Zauberfrauen:<br>
+            Beispiele:<br>
+            "Der Begriff kann bildlich für eine Frau verwendet werden, die besonders faszinierend, geheimnisvoll oder außergewöhnlich begabt erscheint."<br>
+            „Die Zauberfrau verwandelte den Frosch in einen Prinzen.“<br>
+            <br>
+            Bist du dann mein Prinz?
+            Es gibt Menschen, die sich ganz leise einen festen Platz im Herzen schaffen.<br>
+            Du bist einer dieser Menschen. Vielleicht hast du mich eher verzaubert.<br>
+            <br>
+            Unsere gemeinsame bisherige Zeit hatte so gut wie alles an Gefühlen. Wir haben geweint, gelacht, getrauert, gefreut, geliebt, gelebt und so vieles mehr.<br>
+            Du bist mein Anker geworden. Der Mensch, den ich sprechen möchte, wenn es mir gut und schlecht geht; der Mensch, der mich zum weinen und zum lachen bringen kann; der Mensch, der mir immer und immer wieder den Kopf verdreht.<br>
+            <br>
+            Ich weiß, dass wir es uns sehr oft sagen und dass das hier nicht notwendig ist, aber ich liebe dich und das sollte eigentlich auch als Erklärung ausreichen.<br>
+            <br> 
+            Ich hoffe du hast viel Spaß hiermit.
+        </p>
+    `;
+    document.getElementById("popup").style.display = "block";
+}
+
+function schliessePopup(){
+
+    document.getElementById("popup").style.display =
+        "none";
+    }
+
+    document.getElementById("popup").addEventListener("click", function(e){
+
+    if(e.target === this){
+        schliessePopup();
+    }
+
+});
+
+window.onload = function(){
+
+    document.getElementById("popupInhalt").innerHTML = `
+    <div style="text-align:center;">
+        <h2>Unser Advent</h2>
+    <p>
+        Hallo mein wunderbarer Schatz!<br>
+        <br>
+        Ich wünsche dir ein tolles Weihnachtsfest!<br>
+        <br>
+        Vielleicht feiern wir irgendwann ja mal eins zusammen.<br>
+        <br>
+        Ich liebe dich!<br>
+    
+    </p>
+    </div>
+`;
+
+document.getElementById("popup").style.display = "block";
+    geoeffneteTuerchen.forEach(function(nummer){
+
+        const button =
+        document.querySelector(
+          'button[onclick="oeffneTuerchen('
+          + nummer +
+          ')"]'
+        );
+
+        if(button){
+
+            button.innerHTML =
+            nummer +
+            "<div style='font-size:11px; line-height:1.1; margin-top:5px;'>" +
+            titeltexte[nummer] +
+            "</div>";
+
+            button.style.background =
+            "#6b0010";
+
+            button.style.color =
+            "rgba(255, 217, 0, 0.911)";
+
+            button.style.borderColor =
+            "rgba(255, 217, 0, 0.911)";
+        }
+
+    });
+
+};
+
+function erzeugeHerz(){
+
+    const herz = document.createElement("div");
+
+    herz.classList.add("herz");
+
+    herz.innerHTML = "❤️";
+
+    herz.style.left =
+        Math.random() * window.innerWidth + "px";
+
+    herz.style.fontSize =
+        (35 + Math.random() * 20) + "px";
+
+    herz.style.animationDuration =
+        (8 + Math.random() * 8) + "s";
+
+    document.body.appendChild(herz);
+
+    setTimeout(function(){
+        herz.remove();
+    },16000);
+}
+
+setInterval(erzeugeHerz,1100);
+
+</script>
+</body>
+</html>
