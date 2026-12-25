@@ -323,7 +323,7 @@ const titeltexte = {
     26:"?",
     27:"Unsere Anfänge",
     28:"?",
-    29:"?",
+    29:"Wir in Zahlen",
     30:"?",
     31:"?"
 };
@@ -983,7 +983,8 @@ case 27:
                 <b style="color:#997000;">Daniel:</b>: Und so frage ich dich Liebe Veronika .. willst du Daniel Kramar näher kennenlernen um Gemeinsamkeiten zu finden und diese aus… ? .. ok lassen wir das 😂😂😂<br>
                 <b style="color:#9d0015;">Veronika:</b>: Jetzt wird's zu romantisch😆<br>
                 <br>
-                <b style="color:#997000;">Daniel:</b>: Sorry .. ich halte dich wohl vom schlafen ab … Veronika: Alles gut😆 Du bist mir ja sympathisch, da bin offen wie ein Buch.<br>
+                <b style="color:#997000;">Daniel:</b>: Sorry .. ich halte dich wohl vom schlafen ab …<br>
+                <b style="color:#9d0015;">Veronika:</b>: Alles gut😆 Du bist mir ja sympathisch, da bin offen wie ein Buch.<br>
                 <b style="color:#997000;">Daniel:</b>: Danke .. Du mir auch .. aber sag’s keinem 😜😂<br>
                 <br>
                 <b style="color:#997000;">Daniel:</b>: Ich sag’s dir .. bin am überlegen es abzubrechen ... wenn das raus kommt bin ich geliefert 😂😂<br>
@@ -1010,10 +1011,647 @@ case 27:
     break;
 
 case 28:
-    inhalt = `
-        <h2>Ein neuer Gedanke</h2>
-        <p>Hier kommt dein Text für Türchen 28 hinein.</p>
-    `;
+            inhalt = `
+
+                <style>
+
+                    .geschichte {
+                        font-family: Georgia, serif;
+                        color: #48000a;
+                        line-height: 1.6;
+                    }
+
+                    .geschichte * {
+                        box-sizing: border-box;
+                    }
+
+                    .geschichte h2 {
+                        text-align: center;
+                        color: #9d0015;
+                        font-size: 30px;
+                        margin-bottom: 5px;
+                    }
+
+                    .geschichte h3 {
+                        text-align: center;
+                        color: #750b20;
+                        font-size: 23px;
+                        margin-top: 35px;
+                        margin-bottom: 18px;
+                    }
+
+                    .geschichte .untertitel {
+                        text-align: center;
+                        color: #80672e;
+                        font-style: italic;
+                        margin-bottom: 25px;
+                    }
+
+                    .geschichte .hauptzahl {
+                        text-align: center;
+                        padding: 25px 10px;
+                        border-top: 1px solid #b99a60;
+                        border-bottom: 1px solid #b99a60;
+                    }
+
+                    .geschichte .grossezahl {
+                        font-size: 60px;
+                        font-weight: bold;
+                        color: #9d0015;
+                        line-height: 1.2;
+                    }
+
+                    .geschichte .zahlenkarten {
+                        display: grid;
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                        gap: 12px;
+                        margin: 25px 0;
+                    }
+
+                    .geschichte .karte {
+                        background: #fff9ed;
+                        border: 1px solid #d7bf91;
+                        border-radius: 12px;
+                        padding: 18px 10px;
+                        text-align: center;
+                        box-shadow: 0 2px 7px rgba(91,53,18,0.1);
+                    }
+
+                    .geschichte .kartenzahl {
+                        font-size: 26px;
+                        font-weight: bold;
+                        color: #9d0015;
+                    }
+
+                    .geschichte .kartenbeschreibung {
+                        font-size: 13px;
+                        color: #6e5944;
+                    }
+
+                    .geschichte .streak {
+                        background: #791127;
+                        color: #fff5df;
+                        text-align: center;
+                        border-radius: 12px;
+                        padding: 22px;
+                    }
+
+                    .geschichte .streakzahl {
+                        font-size: 42px;
+                        font-weight: bold;
+                    }
+
+                    .geschichte .balken {
+                        display: flex;
+                        height: 18px;
+                        border-radius: 20px;
+                        overflow: hidden;
+                        margin-top: 20px;
+                    }
+
+                    .geschichte .danielbalken {
+                        width: 57.45%;
+                        background: #997000;
+                    }
+
+                    .geschichte .veronikabalken {
+                        width: 42.55%;
+                        background: #9d0015;
+                    }
+
+                    .geschichte .legende {
+                        display: flex;
+                        justify-content: space-between;
+                        gap: 10px;
+                        margin-top: 8px;
+                        font-size: 13px;
+                    }
+
+                    .geschichte .daniel {
+                        color: #997000;
+                        font-weight: bold;
+                    }
+
+                    .geschichte .veronika {
+                        color: #9d0015;
+                        font-weight: bold;
+                    }
+
+                    .geschichte .hinweis {
+                        font-size: 12px;
+                        color: #705e48;
+                        text-align: center;
+                        margin-top: 15px;
+                    }
+
+                    .geschichte .zeitstrahl {
+                        border-left: 2px solid #c1a56b;
+                        margin-left: 15px;
+                        padding-left: 22px;
+                    }
+
+                    .geschichte .ereignis {
+                        position: relative;
+                        margin-bottom: 20px;
+                    }
+
+                    .geschichte .ereignis::before {
+                        content: "";
+                        position: absolute;
+                        left: -29px;
+                        top: 8px;
+                        width: 10px;
+                        height: 10px;
+                        border-radius: 50%;
+                        background: #9d0015;
+                        border: 2px solid #f7f0de;
+                    }
+
+                    .geschichte .datum {
+                        color: #997000;
+                        font-weight: bold;
+                        font-size: 14px;
+                    }
+
+                    .geschichte .zitat {
+                        background: #fff9ed;
+                        padding: 16px;
+                        margin: 12px 0;
+                        border-radius: 10px;
+                        border-left: 4px solid #9d0015;
+                        font-style: italic;
+                    }
+
+                    .geschichte .zitat.danielzitat {
+                        border-left-color: #997000;
+                    }
+
+                    .geschichte .zitatname {
+                        display: block;
+                        margin-top: 8px;
+                        font-size: 13px;
+                        font-style: normal;
+                    }
+
+                    .geschichte .begriffe {
+                        display: flex;
+                        flex-wrap: wrap;
+                        justify-content: center;
+                        gap: 8px;
+                    }
+
+                    .geschichte .begriff {
+                        background: #fff9ed;
+                        border: 1px solid #d7bf91;
+                        border-radius: 20px;
+                        padding: 8px 12px;
+                        font-size: 14px;
+                    }
+
+                    .geschichte .begriff b {
+                        color: #9d0015;
+                    }
+
+                    .geschichte .dialog {
+                        line-height: 2;
+                        padding: 5px 10px;
+                    }
+
+                    .geschichte .abschluss {
+                        text-align: center;
+                        border-top: 1px solid #c1a56b;
+                        margin-top: 35px;
+                        padding: 25px 10px;
+                        font-style: italic;
+                        font-size: 18px;
+                    }
+
+                    @media (max-width: 500px) {
+
+                        .geschichte .grossezahl {
+                            font-size: 43px;
+                        }
+
+                        .geschichte .kartenzahl {
+                            font-size: 21px;
+                        }
+
+                        .geschichte .legende {
+                            flex-direction: column;
+                            align-items: center;
+                        }
+
+                    }
+
+                </style>
+
+
+                <div class="geschichte">
+
+                    <h2>Unsere Geschichte in Zahlen</h2>
+
+                    <div class="untertitel">
+                        24. August 2024 bis heute<br>
+                        Und noch lange kein Ende ...
+                    </div>
+
+
+                    <div class="hauptzahl">
+
+                        <div class="grossezahl">
+                            ≈ 70.000
+                        </div>
+
+                        <div>
+                            Nachrichten
+                        </div>
+
+                        <p>
+                            Unzählige Telefonate, Gespräche, Blicke
+                            und gemeinsame Momente.
+                        </p>
+
+                        <div style="font-size:30px; color:#9d0015;">
+                            ♥
+                        </div>
+
+                    </div>
+
+
+                    <div class="zahlenkarten">
+
+                        <div class="karte">
+
+                            <div class="kartenzahl">
+                                22–00 Uhr
+                            </div>
+
+                            <div class="kartenbeschreibung">
+                                Unsere aktivste Chatzeit
+                            </div>
+
+                        </div>
+
+
+                        <div class="karte">
+
+                            <div class="kartenzahl">
+                                1.352
+                            </div>
+
+                            <div class="kartenbeschreibung">
+                                Nachrichten am 03.09.2024
+                            </div>
+
+                        </div>
+
+
+                        <div class="karte">
+
+                            <div class="kartenzahl">
+                                ≈ 1/min
+                            </div>
+
+                            <div class="kartenbeschreibung">
+                                An unserem nachrichtenreichsten Tag
+                            </div>
+
+                        </div>
+
+
+                        <div class="karte">
+
+                            <div class="kartenzahl">
+                                Alltag & Handball
+                            </div>
+
+                            <div class="kartenbeschreibung">
+                                Unsere häufigsten gemeinsamen Themen
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <h3>Unser längster Streak 🔥</h3>
+
+
+                    <div class="streak">
+
+                        <div class="streakzahl">
+                            355 Tage
+                        </div>
+
+                        04.01. bis 24.12.2026
+
+                        <div style="font-size:13px; margin-top:8px;">
+                            Mindestens 47.000 Nachrichten
+                            im ausgewerteten Verlauf
+                        </div>
+
+                    </div>
+
+
+                    <div class="balken">
+
+                        <div class="danielbalken"></div>
+
+                        <div class="veronikabalken"></div>
+
+                    </div>
+
+
+                    <div class="legende">
+
+                        <span class="daniel">
+                            💛 Daniel: mindestens 27.000
+                        </span>
+
+                        <span class="veronika">
+                            ❤️ Veronika: mindestens 20.000
+                        </span>
+
+                    </div>
+
+
+                    <div class="hinweis">
+
+                        Chat vom 07.–11.02. nicht enthalten.<br>
+
+                        Daniel beginnt häufiger den Tag und schreibt
+                        nach längeren Pausen zuerst.
+
+                        Veronika antwortet dafür deutlich schneller.
+
+                    </div>
+
+
+
+                    <h3>Unsere Geschichte 📅</h3>
+
+
+                    <div class="zeitstrahl">
+
+                        <div class="ereignis">
+
+                            <div class="datum">
+                                24.08.2024
+                            </div>
+
+                            Erste spielerische Flirts
+
+                        </div>
+
+
+                        <div class="ereignis">
+
+                            <div class="datum">
+                                03.09.2024
+                            </div>
+
+                            Erste Anziehungsbekundungen
+
+                        </div>
+
+
+                        <div class="ereignis">
+
+                            <div class="datum">
+                                10.12.2025
+                            </div>
+
+                            Die Wende
+
+                        </div>
+
+
+                        <div class="ereignis">
+
+                            <div class="datum">
+                                04.01.2026
+                            </div>
+
+                            Beginn unseres Streaks
+
+                        </div>
+
+
+                        <div class="ereignis">
+
+                            <div class="datum">
+                                25.03.
+                            </div>
+
+                            Das erste geschriebene „Ich liebe dich“
+
+                        </div>
+
+
+                        <div class="ereignis">
+
+                            <div class="datum">
+                                04.10.
+                            </div>
+
+                            Meine Beschreibung der tiefen Liebe zu dir
+
+                        </div>
+
+
+                        <div class="ereignis">
+
+                            <div class="datum">
+                                08.11.
+                            </div>
+
+                            Deine umfassende Liebeserklärung
+
+                        </div>
+
+                    </div>
+
+
+
+                    <h3>Worte, die bleiben 💌</h3>
+
+
+                    <div class="zitat">
+
+                        „…kann ich einfach ich sein.“
+
+                        <span class="zitatname veronika">
+                            Veronika · 25.09.2024
+                        </span>
+
+                    </div>
+
+
+                    <div class="zitat">
+
+                        „Manchmal reicht eine Umarmung aus um sich
+                        wieder aufzuladen und manchmal braucht man
+                        zwei oder drei.“
+
+                        <span class="zitatname veronika">
+                            Veronika · 26.02.2025
+                        </span>
+
+                    </div>
+
+
+                    <div class="zitat danielzitat">
+
+                        „Pass du auf Lena auf .. ich auf dich ..“
+
+                        <span class="zitatname daniel">
+                            Daniel · 23.11.2025
+                        </span>
+
+                    </div>
+
+
+                    <div class="zitat">
+
+                        „Ich schau dir gerne zu, wenn du redest und lachst...“
+
+                        <span class="zitatname veronika">
+                            Veronika · 09.06.2026
+                        </span>
+
+                    </div>
+
+
+                    <div class="zitat danielzitat">
+
+                        „ich will am meisten DICH genau so wie du bist“
+
+                        <span class="zitatname daniel">
+                            Daniel · 08.11.2026
+                        </span>
+
+                    </div>
+
+
+                    <div class="zitat danielzitat">
+
+                        „Du gibst mir so viel unfassbare Kraft
+                        und Energie und Lebensfreude“
+
+                        <span class="zitatname daniel">
+                            Daniel · 04.12.2026
+                        </span>
+
+                    </div>
+
+
+
+                    <h3>Unsere häufigsten Worte ❤️</h3>
+
+
+                    <div class="begriffe">
+
+                        <span class="begriff">
+                            Liebe / lieb <b>~1.300</b>
+                        </span>
+
+                        <span class="begriff">
+                            Ich liebe dich <b>~660</b>
+                        </span>
+
+                        <span class="begriff">
+                            Zauberfrau <b>~330</b>
+                        </span>
+
+                        <span class="begriff">
+                            Gefühl <b>~300</b>
+                        </span>
+
+                        <span class="begriff">
+                            Kuss / Küssen <b>~200</b>
+                        </span>
+
+                        <span class="begriff">
+                            Wunderbar <b>~195</b>
+                        </span>
+
+                        <span class="begriff">
+                            Kuscheln <b>130</b>
+                        </span>
+
+                        <span class="begriff">
+                            Vertrauen <b>~100</b>
+                        </span>
+
+                        <span class="begriff">
+                            Verliebt <b>~70</b>
+                        </span>
+
+                        <span class="begriff">
+                            Freundschaft <b>~70</b>
+                        </span>
+
+                        <span class="begriff">
+                            Hab dich lieb <b>~70</b>
+                        </span>
+
+                        <span class="begriff">
+                            Vermisse dich <b>~30</b>
+                        </span>
+
+                    </div>
+
+
+
+                    <h3>Unsere größte Lüge 🤭</h3>
+
+
+                    <div class="dialog">
+
+                        <b>28.10.</b><br><br>
+
+                        <span class="daniel">Daniel:</span>
+                        „Aber nicht verlieben !!“<br>
+
+                        <span class="veronika">Veronika:</span>
+                        „Wenn dann schreib ich den (Liebesbrief) ja,
+                        damit du dich verliebst“<br>
+
+                        <span class="veronika">Veronika:</span>
+                        „Hier gibt es kein verlieben.“<br>
+
+                        <span class="daniel">Daniel:</span>
+                        „Jep gibt es nicht .. aber mögen und sehr mögen gibt es“
+
+                    </div>
+
+
+
+                    <div class="abschluss">
+
+                        Aus einem Handballgespräch wurde
+                        ein spielerischer Flirt.<br>
+
+                        Daraus wuchsen Anziehung, Vertrauen,
+                        Geborgenheit und schließlich Liebe.
+
+                        <br><br>
+
+                        <strong>
+
+                            Und das Schönste daran?<br>
+
+                            Unsere Geschichte ist noch lange
+                            nicht zu Ende. ❤️
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            `;
     break;
 
 case 29:
