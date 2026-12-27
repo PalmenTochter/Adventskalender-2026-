@@ -190,6 +190,22 @@ onclick="oeffneHerz(3)">♥</button>
 style="top:730px; left:650px;"
 onclick="oeffneHerz(4)">♥</button>
 
+<button class="herzbutton"
+style="top:980px; left:100px;"
+onclick="oeffneHerz(5)">♥</button>
+
+<button class="herzbutton"
+style="top:1170px; left:280px;"
+onclick="oeffneHerz(6)">♥</button>
+
+<button class="herzbutton"
+style="top:1170px; left:720px;"
+onclick="oeffneHerz(7)">♥</button>
+
+<button class="herzbutton"
+style="top:1300px; left:550px;"
+onclick="oeffneHerz(8)">♥</button>
+
 <div class="zwischenText"
 onclick="oeffneTitel()"
 style="cursor:pointer;">
@@ -322,8 +338,8 @@ const titeltexte = {
     25:"Ich bin Vieles",
     26:"Als ich es wusste",
     27:"Unsere Anfänge",
-    28:"?",
-    29:"Wir in Zahlen",
+    29:"?",
+    28:"Wir in Zahlen",
     30:"?",
     31:"?"
 };
@@ -1034,15 +1050,15 @@ case 27:
     `;
     break;
 
-case 28:
+case 29:
             inhalt = `
         <h2>Was bleibt</h2>
         <p>Hier kommt dein Text für Türchen 30 hinein.</p>
     `;
     break;
 
-case 29:
-    inhalt = `
+case 28:
+            inhalt = `
 
                 <style>
 
@@ -1535,7 +1551,7 @@ case 29:
                         <b>28.10.2024</b>
                         <br>
                         <span class="daniel">Daniel:</span>
-                        „Aber nicht verlieben !!“
+                        „Aber nicht verlieben !!“<br>
 
                         <span class="veronika">Veronika:</span>
                         „Wenn dann schreib ich den (Liebesbrief) ja, damit du dich verliebst“<br>
@@ -1693,6 +1709,45 @@ event.target.style.color = "gold";
                     ❤️ Video ansehen
                 </a>
                 </div>
+            </p>
+        `;
+        break;
+
+        case 5:
+        inhalt = `
+            <h2>❤️ Ein kleiner Gedanke ❤️</h2>
+            <p>
+                Hier kommt deine persönliche Nachricht hinein.
+            </p>
+        `;
+        break;
+
+
+    case 6:
+        inhalt = `
+            <h2>💛 Für dich 💛</h2>
+            <p>
+                Hier kannst du eine weitere Überraschung einfügen.
+            </p>
+        `;
+        break;
+
+
+    case 7:
+        inhalt = `
+            <h2>❤️ Ein besonderer Moment ❤️</h2>
+            <p>
+                Hier ist Platz für eine gemeinsame Erinnerung.
+            </p>
+        `;
+        break;
+
+
+    case 8:
+        inhalt = `
+            <h2>💛 Nur für uns 💛</h2>
+            <p>
+                Hier kannst du einen persönlichen Text einfügen.
             </p>
         `;
         break;
