@@ -351,28 +351,6 @@ localStorage.getItem("geoeffneteTuerchen")
 
 function oeffneTuerchen(nummer){
 
-    /* Zum Testen */
-    // const tag = 24;
-    // const monat = 12;
-    const heute = new Date();
-    const tag = heute.getDate();
-    const monat = heute.getMonth() + 1;
-    
-/*
-    if(monat !== 12){
-        alert("Die Türchen können erst im Dezember geöffnet werden 🎄");
-        return;
-    }
-
-    if(tag < nummer){
-        alert(
-            "Dieses Türchen kann erst am "
-            + nummer +
-            ". Dezember geöffnet werden 🎁"
-        );
-        return;
-    }
-*/
     const button =
         document.querySelector(
             'button[onclick="oeffneTuerchen('
@@ -499,7 +477,7 @@ function oeffneTuerchen(nummer){
             inhalt = `
                 <h2>Partner in Crime</h2>
                 <p>
-                Manchmal frage ich micht, wieso die Zusammenarbeit mit dir so selbstversändlich wirkt.
+                Manchmal frage ich mich, wieso die Zusammenarbeit mit dir so selbstverständlich wirkt.
                 Aber: Ich kann mir keinen besseren Partner in Crime vorstellen als dich.<br>
                 Wir verstehen uns ohne Worte, nur ein kurzer Blick und ich weiß, was du denkst.<br>
                 <br>
@@ -700,7 +678,7 @@ function oeffneTuerchen(nummer){
                 <br>
                 Trotz all deiner Trauer und Verzweiflung hast du mich nie alleine gelassen. Ich war dir weiter wichtig und meine Sorgen lagen dir am Herzen, obwohl du genug mit dir zu tun hattest. Dafür bin ich unendlich dankbar.<br>
                 <br>
-                Und bei mir war es ähnlich, trotz all meiner Wut und Enttäuschung habe ich dich nie alleine gelassen. Du und unsere Freundschaft waren mir wichtiger, als alles andere und diese Entscheidung war eine der besten mei-nes Lebens.<br>
+                Und bei mir war es ähnlich, trotz all meiner Wut und Enttäuschung habe ich dich nie alleine gelassen. Du und unsere Freundschaft waren mir wichtiger, als alles andere und diese Entscheidung war eine der besten meines Lebens.<br>
                 <br>
                 Das, was wir daraus gemacht haben, ist einfach wunderschön.<br>
                 <br>
@@ -1711,11 +1689,12 @@ case 30:
             /* WARNHINWEISE */
 
             .anleitung .warnung {
-                background: #fff1dc;
-                border-left: 5px solid #9d0015;
-                padding: 14px 18px;
-                margin: 15px 0;
-                border-radius: 5px;
+            background: #fff1dc;
+            border-left: 5px solid #9d0015;
+            padding: 14px 18px;
+            margin: 18px 0;
+            border-radius: 5px;
+            line-height: 1.6;
             }
 
             .anleitung .warnung strong {
@@ -1731,20 +1710,6 @@ case 30:
                 padding: 12px 15px;
                 margin: 15px 0;
                 font-size: 15px;
-            }
-
-            /* BETRIEBSMODI */
-
-            .anleitung .betriebsmodus {
-                background: #fff9ed;
-                border: 1px solid #d7bf91;
-                border-radius: 8px;
-                padding: 12px 15px;
-                margin-bottom: 10px;
-            }
-
-            .anleitung .betriebsmodus strong {
-                color: #9d0015;
             }
 
             /* MOBILE ANSICHT */
@@ -1775,13 +1740,6 @@ case 30:
             }
 
            /* ABSTÄNDE UND LESBARKEIT */
-
-                /* Warnkästen */
-                .anleitung .warnung {
-                    margin: 18px 0;
-                    padding: 14px 18px;
-                    line-height: 1.6;
-                }
 
                 /* Hinweiskästen */
                 .anleitung .hinweis {
@@ -2021,7 +1979,7 @@ case 30:
             </p>
 
             <p>
-            Eine Schnellaktivierung erfolgt durch die Nutzung des Hochleistungskuschelsystem. Bei sachgemäßer Anwendung können weitere Funktionen freigeschaltet werden.
+            Eine Schnellaktivierung erfolgt durch die Nutzung des Hochleistungskuschelsystems. Bei sachgemäßer Anwendung können weitere Funktionen freigeschaltet werden.
             </p>
 
             <div class="warnung">
@@ -2458,7 +2416,7 @@ case 30:
             </ul>
 
             <p>
-            Beachten Sie diese Punkte im Gebrauch, können Sie die volle Funktionalität des Produkts genießen.
+            Wenn Sie diese Punkte im Gebrauch beachten, können Sie die volle Funktionalität des Produkts genießen.
             </p>
 
             </div>
@@ -2655,11 +2613,11 @@ event.target.style.color = "gold";
         `;
         break;
 
-        case 5:
+    case 5:
         inhalt = `
-            <h2>❤️ Ein kleiner Gedanke ❤️</h2>
+            <h2>❤️ Ein Wunsch für dich ❤️</h2>
             <p>
-                Hier kommt deine persönliche Nachricht hinein.
+                Ich wünsche dir, dass du irgendwann all das tust, worauf du Bock hast.
             </p>
         `;
         break;
@@ -2667,9 +2625,9 @@ event.target.style.color = "gold";
 
     case 6:
         inhalt = `
-            <h2>💛 Für dich 💛</h2>
+            <h2>💛 Ein besonderer Moment 💛</h2>
             <p>
-                Hier kannst du eine weitere Überraschung einfügen.
+                Der erste Moment, wenn du mich siehst... er gibt mir das Gefühl der geliebteste Mensch auf dem Planeten zu sein.
             </p>
         `;
         break;
@@ -2677,9 +2635,9 @@ event.target.style.color = "gold";
 
     case 7:
         inhalt = `
-            <h2>❤️ Ein besonderer Moment ❤️</h2>
+            <h2>❤️ Eine kleine Wahrheit ❤️</h2>
             <p>
-                Hier ist Platz für eine gemeinsame Erinnerung.
+                Bevor es dir überhaupt bewusst ist, kann ich schon an deinem Blick sehen, dass du mich ausziehen und verwöhnen möchtest.
             </p>
         `;
         break;
@@ -2689,7 +2647,10 @@ event.target.style.color = "gold";
         inhalt = `
             <h2>💛 Nur für uns 💛</h2>
             <p>
-                Hier kannst du einen persönlichen Text einfügen.
+                Ein Moment, den ich mit dir erleben will: morgens neben dir aufwachen und abends wieder mit dir ins Bett gehen.<br>
+                Mich mit dir streiten und wieder versöhnen.<br>
+                Mit dir zusammen, Hand in Hand, in die Halle gehen. <br>
+                Dir in der Öffentlichkeit einen Kuss geben.<br>
             </p>
         `;
         break;
