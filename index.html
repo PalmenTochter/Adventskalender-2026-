@@ -340,8 +340,8 @@ const titeltexte = {
     27:"Unsere Anfänge",
     28:"Wir in Zahlen",
     29:"Heute",
-    30:"?",
-    31:"?"
+    30:"Produkt Veronika I",
+    31:"Produkt Veronika II"
 };
 
 let geoeffneteTuerchen =
@@ -1610,6 +1610,15 @@ case 30:
                 box-sizing: border-box;
                 }
 
+            .anleitung h2,
+            .anleitung h3,
+            .anleitung h4 {
+                 font-family: Arial, Helvetica, sans-serif;
+                 font-style: normal;
+                 font-weight: bold;
+                 letter-spacing: 0.3px;
+                }
+
             .anleitung h2 {
                 text-align: center;
                 color: #9d0015;
@@ -1678,8 +1687,6 @@ case 30:
             }
 
             .anleitung .datentabelle td {
-                padding: 8px 5px;
-                border-bottom: 1px solid #d7bf91;
                 vertical-align: top;
                 overflow-wrap: anywhere;
             }
@@ -1766,15 +1773,46 @@ case 30:
                 }
             }
 
+            /* KOMPAKTERE ABSTÄNDE */
+                /* Warnungen */
+                .anleitung .warnung {
+                    margin: 6px 0;
+                    padding: 10px 14px;
+                }
+
+                /* Hinweise */
+                .anleitung .hinweis {
+                    margin: 6px 0;
+                    padding: 9px 12px;
+                }
+
+                /* Abstand zwischen Überschriften und Text */
+                .anleitung h3 {
+                    margin-bottom: 6px;
+                }
+
+                .anleitung h4 {
+                    margin-bottom: 4px;
+                }
+
+                /* Abstand zwischen Absätzen */
+                .anleitung p {
+                    margin-top: 6px;
+                    margin-bottom: 8px;
+                }
+
+                /* Aufzählungen */
+                .anleitung ol,
+                .anleitung ul {
+                    margin-top: 4px;
+                    margin-bottom: 8px;
+                    padding-left: 25px;
+}
+
             </style>
             <div class="anleitung">
 
             <h2>Gebrauchsanweisung</h2>
-
-            <div class="untertitel">
-            Produkt Veronika · Modell Zauberfrau<br>
-            Originalausführung · Einzelstück
-            </div>
 
             <!-- PRODUKTÜBERSICHT -->
 
@@ -1879,12 +1917,10 @@ case 30:
 
             <h3>2. Sicherheitshinweise</h3>
 
-            <p>
-            Bitte lesen Sie diese Hinweise vor der ersten Inbetriebnahme aufmerksam durch.
-            Die Nichtbeachtung kann zu unerwarteten Reaktionen des Produkts Veronika,
-            Modell Zauberfrau, führen.
-            Vor und während des Betriebs überprüfen Sie bitte regelmäßig Ihre Gefühle
-            gegenüber dem Produkt.
+            <p style="font-style:italic;">
+            Bitte lesen Sie diese Hinweise vor der ersten Inbetriebnahme aufmerksam durch.<br>
+            Die Nichtbeachtung kann zu unerwarteten Reaktionen des Produkts Veronika, Modell Zauberfrau, führen.<br>
+            Vor und während des Betriebs überprüfen Sie bitte regelmäßig Ihre Gefühle gegenüber dem Produkt.<br>
             </p>
 
             <div class="warnung">
@@ -1894,51 +1930,45 @@ case 30:
 
             <div class="warnung">
             <strong>⚠️ WARNUNG:</strong><br>
-            Gefahr, sich zu verlieren und unbedachte Dinge zu tun.
+            Bei Kontakt besteht die Gefahr, sich zu verlieren und unbedachte Dinge zu tun.
             </div>
 
             <div class="unterkapitel">
 
-            <h4>2.1. Erhöhte Kollisionsgefahr</h4>
+            <h4>2.1 Erhöhte Kollisionsgefahr</h4>
 
             <p>
-            Aufgrund gelegentlicher Koordinations- &amp; Aufmerksamkeitsabweichungen
-            besteht ein erhöhtes Risiko für Zusammenstöße.
+            Aufgrund gelegentlicher Koordinations- &amp; Aufmerksamkeitsabweichungen besteht ein erhöhtes Risiko für Zusammenstöße.
             </p>
 
             <div class="hinweis">
             <strong>Hinweis:</strong>
-            Blaue Flecken gehören zur serienmäßigen Ausstattung und stellen
-            keinen Produktmangel dar.
+            Blaue Flecken gehören zur serienmäßigen Ausstattung und stellen keinen Produktmangel dar.
             </div>
 
             </div>
 
             <div class="unterkapitel">
 
-            <h4>2.2. Ablenkungssensor / Schmetterlingsradar</h4>
+            <h4>2.2 Ablenkungssensor / Schmetterlingsradar</h4>
+
+            <p>
+            Das integrierte Schmetterlingsradar reagiert empfindlich auf äußere Reize und priorisiert diese möglicherweise gegenüber begonnenen Tätigkeiten.
+            </p>
 
             <div class="warnung">
             <strong>⚠️ WARNUNG:</strong><br>
             Unterbrechungen bei konzentrierter Arbeit werden nicht empfohlen.
             </div>
-
-            <p>
-            Das integrierte Schmetterlingsradar reagiert empfindlich auf äußere Reize
-            und priorisiert diese möglicherweise gegenüber begonnenen Tätigkeiten.
-            </p>
-
             </div>
-
 
             <div class="unterkapitel">
 
-            <h4>2.3. Niedriger Energiestand</h4>
+            <h4>2.3 Niedriger Energiestand</h4>
 
-            <p>
+            <p> 
             Bei zunehmender Müdigkeit können zwei Betriebsmodi einsetzen.
             </p>
-
             <ol>
                 <li>Aktivierung des Hochleistungskuschelsystems</li>
                 <li>Aktivierung des ausgeprägten Bewegungsdrangs</li>
@@ -1958,89 +1988,72 @@ case 30:
 
             <h3>3. Aufbau und Inbetriebnahme</h3>
 
-
             <div class="unterkapitel">
-            <h4>3.1. Lieferzustand</h4>
+            <h4>3.1 Lieferzustand</h4>
 
             <p>
-            Das Produkt Veronika, Modell Zauberfrau, wird vollständig montiert geliefert.
-            Änderungen sind nur eingeschränkt möglich.
+            Das Produkt Veronika, Modell Zauberfrau, wird vollständig montiert geliefert. Änderungen sind nur eingeschränkt möglich.
             </p>
 
             </div>
 
             <div class="unterkapitel">
 
-            <h4>3.2. Inbetriebnahme</h4>
+            <h4>3.2 Inbetriebnahme</h4>
 
             <p>
-            Durch das integrierte Sprachmodul ist eine Sprachsteuerung möglich.
+            Aufgrund des integrierten Sprachmoduls ist eine Sprachsteuerung möglich.
             </p>
 
             <p>
-            Eine Schnellaktivierung erfolgt durch die Nutzung des Hochleistungskuschelsystems,
-            bei sachgemäßer Anwendung können weitere Funktionen freigeschaltet werden.
+            Eine Schnellaktivierung erfolgt durch die Nutzung des Hochleistungskuschelsystem. Bei sachgemäßer Anwendung können weitere Funktionen freigeschaltet werden.
             </p>
 
             <div class="warnung">
 
             <strong>⚠️ Achtung:</strong><br>
-            Dies ist eine Betaversion und es können Fehler auftreten,
-            insbesondere durch den verbauten Selbstbestimmungschip
+            Dies ist eine Betaversion und es können Fehler auftreten, insbesondere durch den verbauten Selbstbestimmungschip
             (siehe Abschnitt 4.1).
 
             </div>
 
             <p>
-            Während des Betriebs kann das Produkt abhängig von Umgebung,
-            emotionaler Verfassung und Energiezustand zwischen verschiedenen
-            Betriebsmodi wechseln.
+            Während des Betriebs kann das Produkt abhängig von Umgebung, emotionaler Verfassung und Energiezustand zwischen verschiedenen Betriebsmodi wechseln.
             </p>
 
             </div>
 
             <div class="unterkapitel">
 
-            <h4>3.3. Betriebsmodi</h4>
+            <h4>3.3 Betriebsmodi</h4>
 
+            <ul>
+                <li>
+                    <strong>Aktivmodus:</strong>
+                    funkelnde Augen mit strahlendem Lächeln, aktives Sprachmodul, Bewegungsdrang
+                </li>
 
-            <div class="betriebsmodus">
+                <li>
+                    <strong>Ruhemodus:</strong>
+                    reduzierte Kommunikation, Bedürfnis nach Stille
+                </li>
 
-            <strong>Aktivmodus</strong><br>
-            Funkelnde Augen mit strahlendem Lächeln,
-            aktives Sprachmodul, Bewegungsdrang.
+                <li>
+                    <strong>Kuschelmodus:</strong>
+                    erhöhtes Bedürfnis nach Nähe
+                </li>
 
-            </div>
+                <li>
+                    <strong>Energiesparmodus:</strong>
+                    kleine Augen, häufiges Gähnen, verringerte Belastbarkeit
+                </li>
 
-            <div class="betriebsmodus">
+                <li>
+                    <strong>Überhitzungsmodus:</strong>
+                    unkontrolliertes Sprachmodul, erhöhte Lautstärke, plötzlicher Energieabfall
+                </li>
+            </ul>
 
-            <strong>Ruhemodus</strong><br>
-            Reduzierte Kommunikation, Bedürfnis nach Stille.
-
-            </div>
-
-            <div class="betriebsmodus">
-
-            <strong>Kuschelmodus</strong><br>
-            Erhöhtes Bedürfnis nach Nähe.
-
-            </div>
-
-            <div class="betriebsmodus">
-
-            <strong>Energiesparmodus</strong><br>
-            Kleine Augen, häufiges Gähnen,
-            verringerte Belastbarkeit.
-
-            </div>
-
-            <div class="betriebsmodus">
-
-            <strong>Überhitzungsmodus</strong><br>
-            Unkontrolliertes Sprachmodul,
-            erhöhte Lautstärke, plötzlicher Energieabfall.
-
-            </div>
             </div>
             </div>
             </div>
