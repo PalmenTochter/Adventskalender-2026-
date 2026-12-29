@@ -1597,15 +1597,460 @@ case 29:
     break;
 
 case 30:
-    inhalt = `
-        <h2>Was bleibt</h2>
-        <p>Hier kommt dein Text für Türchen 30 hinein.</p>
-    `;
+             inhalt = `
+
+        <style>
+            .anleitung {
+                font-family: Georgia, serif;
+                color: #48000a;
+                line-height: 1.65;
+                }
+
+            .anleitung * {
+                box-sizing: border-box;
+                }
+
+            .anleitung h2 {
+                text-align: center;
+                color: #9d0015;
+                font-size: 30px;
+                margin-bottom: 5px;
+                }
+
+            .anleitung .untertitel {
+                text-align: center;
+                color: #80672e;
+                font-style: italic;
+                margin-bottom: 30px;
+            }
+
+            .anleitung h3 {
+                color: #9d0015;
+                font-size: 23px;
+                border-bottom: 1px solid #b89a5d;
+                padding-bottom: 7px;
+                margin-top: 35px;
+            }
+
+            .anleitung h4 {
+                color: #750b20;
+                font-size: 19px;
+                margin-top: 25px;
+                margin-bottom: 10px;
+            }
+
+            /* PRODUKTÜBERSICHT */
+
+            .anleitung .produktuebersicht {
+                display: grid;
+                grid-template-columns: 42% 1fr;
+                gap: 20px;
+                align-items: start;
+                margin-bottom: 35px;
+            }
+
+            .anleitung .produktbild {
+                width: 100%;
+                height: auto;
+                display: block;
+                border: 2px solid #b89a5d;
+                border-radius: 10px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            }
+
+            /* PRODUKTDATEN */
+
+            .anleitung .datenbereich {
+                min-width: 0;
+            }
+
+            .anleitung .datenbereich h3 {
+                font-size: 19px;
+                margin-top: 0;
+                margin-bottom: 12px;
+            }
+
+            .anleitung .datentabelle {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 22px;
+                font-size: 14px;
+            }
+
+            .anleitung .datentabelle td {
+                padding: 8px 5px;
+                border-bottom: 1px solid #d7bf91;
+                vertical-align: top;
+                overflow-wrap: anywhere;
+            }
+
+            .anleitung .datentabelle td:first-child {
+                font-weight: bold;
+                color: #80672e;
+                width: 43%;
+            }
+
+            /* KAPITEL */
+
+            .anleitung .kapitel {
+                margin-top: 30px;
+            }
+
+            .anleitung .unterkapitel {
+                margin-bottom: 25px;
+            }
+
+            /* WARNHINWEISE */
+
+            .anleitung .warnung {
+                background: #fff1dc;
+                border-left: 5px solid #9d0015;
+                padding: 14px 18px;
+                margin: 15px 0;
+                border-radius: 5px;
+            }
+
+            .anleitung .warnung strong {
+                color: #9d0015;
+            }
+
+            /* HINWEISKÄSTEN */
+
+            .anleitung .hinweis {
+                background: #fff9ed;
+                border: 1px solid #d7bf91;
+                border-radius: 8px;
+                padding: 12px 15px;
+                margin: 15px 0;
+                font-size: 15px;
+            }
+
+            /* BETRIEBSMODI */
+
+            .anleitung .betriebsmodus {
+                background: #fff9ed;
+                border: 1px solid #d7bf91;
+                border-radius: 8px;
+                padding: 12px 15px;
+                margin-bottom: 10px;
+            }
+
+            .anleitung .betriebsmodus strong {
+                color: #9d0015;
+            }
+
+            /* MOBILE ANSICHT */
+
+            @media (max-width: 650px) {
+
+                .anleitung .produktuebersicht {
+                    grid-template-columns: 1fr;
+                }
+
+                .anleitung .produktbild {
+                    width: 100%;
+                    max-width: 420px;
+                    margin: auto;
+                }
+
+                .anleitung h2 {
+                    font-size: 25px;
+                }
+
+                .anleitung h3 {
+                    font-size: 21px;
+                }
+
+                .anleitung .datentabelle {
+                    font-size: 14px;
+                }
+            }
+
+            </style>
+            <div class="anleitung">
+
+            <h2>Gebrauchsanweisung</h2>
+
+            <div class="untertitel">
+            Produkt Veronika · Modell Zauberfrau<br>
+            Originalausführung · Einzelstück
+            </div>
+
+            <!-- PRODUKTÜBERSICHT -->
+
+            <div class="produktuebersicht">
+                <div>
+                    <img
+                        src="Veronika - Anleitung.jpg"
+                        class="produktbild"
+                        alt="Technische Produktzeichnung des Modells Zauberfrau"
+                    >
+                </div>
+
+
+            <div class="datenbereich">
+                <h3>Produktbeschreibung</h3>
+
+                    <table class="datentabelle">
+
+                        <tr>
+                            <td>Produktname</td>
+                            <td>Veronika</td>
+                        </tr>
+
+                        <tr>
+                            <td>Modellbezeichnung</td>
+                            <td>Zauberfrau</td>
+                        </tr>
+
+                        <tr>
+                            <td>Baujahr</td>
+                            <td>1992</td>
+                        </tr>
+
+                        <tr>
+                            <td>Hersteller</td>
+                            <td>Naturprodukt</td>
+                        </tr>
+
+                        <tr>
+                            <td>Seriennummer</td>
+                            <td>Einmalig</td>
+                        </tr>
+
+                        <tr>
+                            <td>Produktkategorie</td>
+                            <td>Chaoskoordinatorin mit Herz</td>
+                        </tr>
+
+                        <tr>
+                            <td>Verfügbarkeit</td>
+                            <td>Einzelstück</td>
+                        </tr>
+
+                    </table>
+
+                <h3>Technische Daten</h3>
+                    <table class="datentabelle">
+
+                        <tr>
+                            <td>Körpergröße</td>
+                            <td>177 cm</td>
+                        </tr>
+
+                        <tr>
+                            <td>Schuhgröße</td>
+                            <td>42,5</td>
+                        </tr>
+
+                        <tr>
+                            <td>Haarfarbe</td>
+                            <td>Rot-Orange</td>
+                        </tr>
+
+                        <tr>
+                            <td>Augenfarbe</td>
+                            <td>Grau-Grün mit bernsteinfarbenem Ring</td>
+                        </tr>
+
+                        <tr>
+                            <td>Erkennungsmerkmal</td>
+                            <td>Nicht abschaltbare Emotionsanzeige (Augenpartie)</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+
+            <!-- KAPITEL 1 -->
+
+            <div class="kapitel">
+            <h3>1. Lieferumfang</h3>
+
+            <p>
+            1x Veronika, Modell Zauberfrau
+            </p>
+
+            </div>
+
+            <!-- KAPITEL 2 -->
+
+            <div class="kapitel">
+
+            <h3>2. Sicherheitshinweise</h3>
+
+            <p>
+            Bitte lesen Sie diese Hinweise vor der ersten Inbetriebnahme aufmerksam durch.
+            Die Nichtbeachtung kann zu unerwarteten Reaktionen des Produkts Veronika,
+            Modell Zauberfrau, führen.
+            Vor und während des Betriebs überprüfen Sie bitte regelmäßig Ihre Gefühle
+            gegenüber dem Produkt.
+            </p>
+
+            <div class="warnung">
+            <strong>⚠️ WARNUNG:</strong><br>
+            Bei zu viel Nähe können bei Ihnen starke Zuneigung und Liebe entstehen.
+            </div>
+
+            <div class="warnung">
+            <strong>⚠️ WARNUNG:</strong><br>
+            Gefahr, sich zu verlieren und unbedachte Dinge zu tun.
+            </div>
+
+            <div class="unterkapitel">
+
+            <h4>2.1. Erhöhte Kollisionsgefahr</h4>
+
+            <p>
+            Aufgrund gelegentlicher Koordinations- &amp; Aufmerksamkeitsabweichungen
+            besteht ein erhöhtes Risiko für Zusammenstöße.
+            </p>
+
+            <div class="hinweis">
+            <strong>Hinweis:</strong>
+            Blaue Flecken gehören zur serienmäßigen Ausstattung und stellen
+            keinen Produktmangel dar.
+            </div>
+
+            </div>
+
+            <div class="unterkapitel">
+
+            <h4>2.2. Ablenkungssensor / Schmetterlingsradar</h4>
+
+            <div class="warnung">
+            <strong>⚠️ WARNUNG:</strong><br>
+            Unterbrechungen bei konzentrierter Arbeit werden nicht empfohlen.
+            </div>
+
+            <p>
+            Das integrierte Schmetterlingsradar reagiert empfindlich auf äußere Reize
+            und priorisiert diese möglicherweise gegenüber begonnenen Tätigkeiten.
+            </p>
+
+            </div>
+
+
+            <div class="unterkapitel">
+
+            <h4>2.3. Niedriger Energiestand</h4>
+
+            <p>
+            Bei zunehmender Müdigkeit können zwei Betriebsmodi einsetzen.
+            </p>
+
+            <ol>
+                <li>Aktivierung des Hochleistungskuschelsystems</li>
+                <li>Aktivierung des ausgeprägten Bewegungsdrangs</li>
+            </ol>
+
+            <div class="hinweis">
+            <strong>Hinweis:</strong>
+            Ein plötzlicher Wechsel zwischen den Modi ist möglich.
+            </div>
+
+            </div>
+            </div>
+
+            <!-- KAPITEL 3 -->
+
+            <div class="kapitel">
+
+            <h3>3. Aufbau und Inbetriebnahme</h3>
+
+
+            <div class="unterkapitel">
+            <h4>3.1. Lieferzustand</h4>
+
+            <p>
+            Das Produkt Veronika, Modell Zauberfrau, wird vollständig montiert geliefert.
+            Änderungen sind nur eingeschränkt möglich.
+            </p>
+
+            </div>
+
+            <div class="unterkapitel">
+
+            <h4>3.2. Inbetriebnahme</h4>
+
+            <p>
+            Durch das integrierte Sprachmodul ist eine Sprachsteuerung möglich.
+            </p>
+
+            <p>
+            Eine Schnellaktivierung erfolgt durch die Nutzung des Hochleistungskuschelsystems,
+            bei sachgemäßer Anwendung können weitere Funktionen freigeschaltet werden.
+            </p>
+
+            <div class="warnung">
+
+            <strong>⚠️ Achtung:</strong><br>
+            Dies ist eine Betaversion und es können Fehler auftreten,
+            insbesondere durch den verbauten Selbstbestimmungschip
+            (siehe Abschnitt 4.1).
+
+            </div>
+
+            <p>
+            Während des Betriebs kann das Produkt abhängig von Umgebung,
+            emotionaler Verfassung und Energiezustand zwischen verschiedenen
+            Betriebsmodi wechseln.
+            </p>
+
+            </div>
+
+            <div class="unterkapitel">
+
+            <h4>3.3. Betriebsmodi</h4>
+
+
+            <div class="betriebsmodus">
+
+            <strong>Aktivmodus</strong><br>
+            Funkelnde Augen mit strahlendem Lächeln,
+            aktives Sprachmodul, Bewegungsdrang.
+
+            </div>
+
+            <div class="betriebsmodus">
+
+            <strong>Ruhemodus</strong><br>
+            Reduzierte Kommunikation, Bedürfnis nach Stille.
+
+            </div>
+
+            <div class="betriebsmodus">
+
+            <strong>Kuschelmodus</strong><br>
+            Erhöhtes Bedürfnis nach Nähe.
+
+            </div>
+
+            <div class="betriebsmodus">
+
+            <strong>Energiesparmodus</strong><br>
+            Kleine Augen, häufiges Gähnen,
+            verringerte Belastbarkeit.
+
+            </div>
+
+            <div class="betriebsmodus">
+
+            <strong>Überhitzungsmodus</strong><br>
+            Unkontrolliertes Sprachmodul,
+            erhöhte Lautstärke, plötzlicher Energieabfall.
+
+            </div>
+            </div>
+            </div>
+            </div>
+
+`;
     break;
 
 case 31:
     inhalt = `
-        <h2>Ein neues Kapitel</h2>
+        <h2>Produkt Veronika II</h2>
         <p>Hier kommt dein Text für Türchen 31 hinein.</p>
     `;
     break;
