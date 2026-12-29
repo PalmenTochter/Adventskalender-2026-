@@ -1601,9 +1601,10 @@ case 30:
 
         <style>
             .anleitung {
-                font-family: Georgia, serif;
+                 font-family: Arial, Helvetica, sans-serif;
                 color: #48000a;
                 line-height: 1.65;
+                font-size: 15px;
                 }
 
             .anleitung * {
@@ -1631,22 +1632,22 @@ case 30:
                 color: #80672e;
                 font-style: italic;
                 margin-bottom: 30px;
-            }
+                }
 
             .anleitung h3 {
-                color: #9d0015;
-                font-size: 23px;
+               color: #252525;
+                font-size: 22px;
                 border-bottom: 1px solid #b89a5d;
-                padding-bottom: 7px;
-                margin-top: 35px;
-            }
+                padding-bottom: 8px;
+                margin-top: 38px;
+                }
 
             .anleitung h4 {
-                color: #750b20;
-                font-size: 19px;
-                margin-top: 25px;
+                color: #593A29;
+                font-size: 18px;
+                margin-top: 28px;
                 margin-bottom: 10px;
-            }
+                }
 
             /* PRODUKTÜBERSICHT */
 
@@ -1773,41 +1774,55 @@ case 30:
                 }
             }
 
-            /* KOMPAKTERE ABSTÄNDE */
-                /* Warnungen */
+           /* ABSTÄNDE UND LESBARKEIT */
+
+                /* Warnkästen */
                 .anleitung .warnung {
-                    margin: 6px 0;
-                    padding: 10px 14px;
+                    margin: 18px 0;
+                    padding: 14px 18px;
+                    line-height: 1.6;
                 }
 
-                /* Hinweise */
+                /* Hinweiskästen */
                 .anleitung .hinweis {
-                    margin: 6px 0;
-                    padding: 9px 12px;
+                    margin: 15px 0;
+                    padding: 12px 16px;
+                    line-height: 1.6;
                 }
 
-                /* Abstand zwischen Überschriften und Text */
+                /* Kapitelüberschriften */
                 .anleitung h3 {
-                    margin-bottom: 6px;
+                    margin-bottom: 15px;
                 }
 
+                /* Unterüberschriften */
                 .anleitung h4 {
-                    margin-bottom: 4px;
+                    margin-bottom: 12px;
                 }
 
-                /* Abstand zwischen Absätzen */
+                /* Fließtext */
                 .anleitung p {
-                    margin-top: 6px;
-                    margin-bottom: 8px;
+                    margin-top: 10px;
+                    margin-bottom: 14px;
                 }
 
                 /* Aufzählungen */
                 .anleitung ol,
                 .anleitung ul {
-                    margin-top: 4px;
-                    margin-bottom: 8px;
+                    margin-top: 10px;
+                    margin-bottom: 16px;
                     padding-left: 25px;
-}
+                }
+
+                /* Einzelne Aufzählungspunkte */
+                .anleitung li {
+                    margin-bottom: 7px;
+                }
+
+                /* Abstand zwischen Unterkapiteln */
+                .anleitung .unterkapitel {
+                    margin-bottom: 32px;
+                } 
 
             </style>
             <div class="anleitung">
@@ -2011,7 +2026,7 @@ case 30:
 
             <div class="warnung">
 
-            <strong>⚠️ Achtung:</strong><br>
+            <strong>⚠️ WARNUNG:</strong><br>
             Dies ist eine Betaversion und es können Fehler auftreten, insbesondere durch den verbauten Selbstbestimmungschip
             (siehe Abschnitt 4.1).
 
@@ -2159,14 +2174,352 @@ case 30:
 
             `;
             break;
-case 31:
-    inhalt = `
-        <h2>Produkt Veronika II</h2>
-        <p>Hier kommt dein Text für Türchen 31 hinein.</p>
-    `;
-    break;
 
+        case 31:
+                inhalt = `
 
+            <style>
+
+            /* GRUNDGESTALTUNG */
+
+            .anleitung {
+                font-family: Arial, Helvetica, sans-serif;
+                color: #48000a;
+                line-height: 1.65;
+                font-size: 15px;
+            }
+
+            .anleitung * {
+                box-sizing: border-box;
+            }
+
+            /* ÜBERSCHRIFTEN */
+
+            .anleitung h2,
+            .anleitung h3,
+            .anleitung h4 {
+                font-family: Arial, Helvetica, sans-serif;
+                font-style: normal;
+                font-weight: bold;
+                letter-spacing: 0.3px;
+            }
+
+            .anleitung h2 {
+                text-align: center;
+                color: #9d0015;
+                font-size: 30px;
+                margin-bottom: 5px;
+            }
+
+            .anleitung .untertitel {
+                text-align: center;
+                color: #80672e;
+                font-style: italic;
+                margin-bottom: 30px;
+            }
+
+            .anleitung h3 {
+                color: #252525;
+                font-size: 22px;
+                border-bottom: 1px solid #b89a5d;
+                padding-bottom: 8px;
+                margin-top: 38px;
+                margin-bottom: 15px;
+            }
+
+            .anleitung h4 {
+                color: #593A29;
+                font-size: 18px;
+                margin-top: 28px;
+                margin-bottom: 12px;
+            }
+
+            /* KAPITEL */
+
+            .anleitung .kapitel {
+                margin-top: 30px;
+            }
+
+            .anleitung .unterkapitel {
+                margin-bottom: 32px;
+            }
+
+            /* ABSÄTZE */
+
+            .anleitung p {
+                margin-top: 10px;
+                margin-bottom: 14px;
+            }
+
+            /* AUFZÄHLUNGEN */
+
+            .anleitung ol,
+            .anleitung ul {
+                margin-top: 10px;
+                margin-bottom: 16px;
+                padding-left: 25px;
+            }
+
+            .anleitung li {
+                margin-bottom: 7px;
+            }
+
+            /* HINWEISKÄSTEN */
+
+            .anleitung .hinweis {
+                background: #fff9ed;
+                border: 1px solid #d7bf91;
+                border-radius: 8px;
+                padding: 12px 16px;
+                margin: 15px 0;
+                font-size: 15px;
+                line-height: 1.6;
+            }
+
+            /* FEHLFUNKTIONEN */
+
+            .anleitung .fehlerbild {
+                font-weight: bold;
+                color: #593A29;
+            }
+
+            /* PERSÖNLICHER ABSCHLUSS */
+
+            .anleitung .persoenlicher-text {
+                font-family: Georgia, "Times New Roman", serif;
+                font-size: 17px;
+                line-height: 1.8;
+                color: #48000a;
+                margin-top: 35px;
+                padding-top: 25px;
+                border-top: 1px solid #b89a5d;
+            }
+
+            .anleitung .persoenlicher-text p {
+                margin-bottom: 18px;
+            }
+
+            /* MOBILE ANSICHT */
+
+            @media (max-width: 650px) {
+
+                .anleitung h2 {
+                    font-size: 25px;
+                }
+
+                .anleitung h3 {
+                    font-size: 21px;
+                }
+
+                .anleitung h4 {
+                    font-size: 17px;
+                }
+
+            }
+
+            </style>
+
+            <div class="anleitung">
+
+            <h2>Produkt Veronika II</h2>
+
+            <div class="untertitel">
+            Teil 2 · Wartung, Fehlerbehebung und Garantie
+            </div>
+
+            <!-- KAPITEL 5 -->
+
+            <div class="kapitel">
+
+            <h3>5. Bekannte Fehlfunktionen</h3>
+
+            <div class="unterkapitel">
+
+            <h4>5.1 Überaktives Gedankenkarussell / Selbstzweifel</h4>
+
+            <p>
+            <span class="fehlerbild">Fehlerbild:</span>
+            Repetitive zweifelnde Gedanken, wiederholte Kontrolle und Unsicherheiten im eigenen Handeln<br>
+            Tritt vor allem bei Überlastung des Hilfsbereitschaftsmoduls auf.<br>
+            <strong>Lösung:</strong>
+            Sprechen Sie mit dem Produkt, bestätigen Sie ihr Handeln und zerstreuen Sie Zweifel.
+            </p>
+
+            </div>
+
+            <div class="unterkapitel">
+
+            <h4>5.2 Schmetterlingsmodus</h4>
+
+            <p>
+            <span class="fehlerbild">Fehlerbild:</span>
+            Starke Ablenkbarkeit<br>
+            Ihre Vorteile:
+            Gespräche und Unternehmungen werden niemals langweilig, da es häufig zu überraschenden Wendungen kommt.<br>
+            <strong>Lösung:</strong>
+            Bisher noch nicht bekannt. Behalten Sie Ruhe und seien Sie nachsichtig.
+            </p>
+
+            </div>
+
+            <div class="unterkapitel">
+
+            <h4>5.3 Emotionale Überlastung</h4>
+            <p>
+            <span class="fehlerbild">Fehlerbild:</span>
+            Probleme einschließlich Einschränkung des Sprachmoduls und / oder des Hochleistungskuschelsystems<br>
+            <strong>Lösung:</strong>
+            Zur Reparatur bei akutem Ausfall sind gutes Zuhören und Präsenz zeigen wichtig.<br>
+            Körperliche Zuneigung muss situationsabhängig eingesetzt werden.
+            </p>
+
+            </div>
+
+            <div class="unterkapitel">
+
+            <h4>5.4 Überlastung des Hilfsbereitschaftsmoduls</h4>
+
+            <p>
+            <span class="fehlerbild">Fehlerbild:</span>
+            Physischer / psychischer Rückzug<br>
+            <strong>Lösung:</strong>
+            Bieten Sie Unterstützung an und nehmen Aufgaben ab. Bewegen Sie das Produkt zu regelmäßigen Pausen.
+            </p>
+
+            </div>
+
+            <div class="unterkapitel">
+
+            <h4>5.5 Fehlerhaftes Selbstwartungssystem</h4>
+            <p>
+            <span class="fehlerbild">Fehlerbild:</span>
+            Vergessen von Selbsterhaltungsfunktionen, Unpünktlichkeit<br>
+            Das Produkt ignoriert häufig Schlafenszeiten oder vergisst die regelmäßige Nahrungsaufnahme, wodurch eine zuverlässige Funktionalität nicht gewährleistet ist.<br>
+            <strong>Lösung:</strong>
+            Erinnern Sie das Produkt an ihre Eigenverantwortung und sprechen Sie in ruhiger Runde über weitere Lösungsmöglichkeiten.
+            </p>
+
+            </div>
+            </div>
+
+            <!-- KAPITEL 6 -->
+
+            <div class="kapitel">
+
+            <h3>6. Wartung und Pflege</h3>
+
+            <p>
+            Das Produkt Veronika, Modell Zauberfrau, benötigt eine regelmäßige Pflege, um langfristig ein zuverlässiges Funktionieren zu gewährleisten.
+            </p>
+
+            <div class="unterkapitel">
+
+            <h4>6.1 Energieversorgung</h4>
+
+            <p>
+            Das Produkt wird ohne Ladekabel geliefert.<br>
+            Die Energiespeicher werden geladen durch:
+            </p>
+
+            <ul>
+                <li>Nahrungsaufnahme</li>
+                <li>Schlaf</li>
+                <li>Bewegung</li>
+                <li>Ruhe &amp; Erholung</li>
+            </ul>
+
+            <p>
+            Schnellladen können Sie freischalten durch:
+            </p>
+
+            <ul>
+                <li>Anwesenheit</li>
+                <li>Aufmerksamkeit (Zuhören, Gespräche führen)</li>
+                <li>Kuscheln</li>
+                <li>Komplimente</li>
+                <li>Lachen</li>
+                <li>Freundschaft</li>
+                <li>Liebe</li>
+            </ul>
+
+            <p>
+            Beachten Sie diese Punkte im Gebrauch, können Sie die volle Funktionalität des Produkts genießen.
+            </p>
+
+            </div>
+
+            <div class="unterkapitel">
+
+            <h4>6.2 Emotionale Wartung</h4>
+
+            <p>
+            Vermitteln Sie möglichst häufig das Gefühl von Zuneigung und Liebe. Bieten Sie regelmäßig Gespräche an, akzeptieren Sie jedoch auch benötigte Ruhezeiten.<br>
+            Das Produkt profitiert stark von stummer Anwesenheit eines geliebten Menschen.
+            </p>
+
+            </div>
+
+            <div class="unterkapitel">
+
+            <h4>6.3 Physische Wartung</h4>
+
+            <p>
+            Streicheln, Kraulen und Kuscheln gehören zur Standardpflege.<br>
+            Erweiterte physische Wartungsmaßnahmen können erforderlich werden. Diese umfassen Massagen, Ohrläppchen knabbern oder eine genaue körperliche Untersuchung. Es wird eine störungsfreie Umgebung empfohlen.
+            </p>
+
+            </div>
+            </div>
+
+            <!-- KAPITEL 7 -->
+
+            <div class="kapitel">
+
+            <h3>7. Garantie und Rückgaberecht</h3>
+
+            <p>
+            Bei Problemen mit dem Produkt: Pech gehabt. Sie sind mittlerweile so tief drinnen, da kommen Sie nie wieder raus.<br>
+            Rückgabe oder Umtausch sind nach einmaliger Nutzung ausgeschlossen.<br>
+            Ihre Vorteile an dem lebenslangen Produkt Veronika, Modell Zauberfrau:
+            </p>
+            <ul>
+                <li>Eine Freundin fürs Leben</li>
+                <li>Jemanden an Ihrer Seite, der sich nicht immer ernst nimmt</li>
+                <li>Spaß</li>
+                <li>Jemanden, der jede Ihrer Seiten akzeptiert</li>
+                <li>unendliche Liebe</li>
+            </ul>
+
+            </div>
+
+            <!-- KAPITEL 8 -->
+
+            <div class="kapitel">
+
+            <h3>8. Mögliche Erweiterungen</h3>
+
+            <p>
+            Für die kommenden Jahre sind einige Erweiterungen / Weiterentwicklungen geplant. Wir hoffen, dass Sie diese in Anspruch nehmen werden.<br>
+            Wir möchten Ihnen die Möglichkeit geben, Ihre Beziehung zu Veronika noch weiter zu vertiefen und eine Bindung fürs Leben zu schaffen.
+            </p>
+
+            <!-- PERSÖNLICHER ABSCHLUSS -->
+
+            <div class="persoenlicher-text">
+
+            <p>
+            Mein Schatz, mein Tollster, meine große Liebe…<br>
+            <br>
+            Jetzt ist das Jahr bald um und ich weiß nicht, was ich sagen soll. Du machst mein Leben ein großes Stück besser, egal ob als Freund, Partner, Liebhaber oder geliebter Mensch.<br>
+            In letzter Zeit haben wir so viel über die Zukunft geredet… unsere gemeinsame Zukunft… und diese Gespräche sind beängstigend und wunderschön.<br>
+            Ich wünsche mir eine gemeinsame Zukunft mit dir, egal in welcher Art und Weise… am Ende möchte ich dich einfach in meinem Leben haben.
+            </p>
+            </div>
+            </div>
+            </div>
+
+            `;
+            break;
 
         default:
             inhalt = `
